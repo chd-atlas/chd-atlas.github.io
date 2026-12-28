@@ -305,8 +305,8 @@ def validate_registry_is_current(
 ) -> list[ValidationIssue]:
     """GEN006: every gene of the derived registry has a row in `mirrors/genes.tsv`.
 
-    `derived` is `registry.derive_registry` over the scope and the two validity
-    mirrors: the genes `chd-atlas ingest hgnc` writes. A gene it holds that the
+    `derived` is `registry.derive_registry` over the scope, the nominations and the two
+    validity mirrors: the genes `chd-atlas ingest hgnc` writes. A gene it holds that the
     file lacks has no symbol, identity ids or UniProt accession in the atlas,
     and an ingest filtered to the file drops its rows as outside the registry.
     A scope or validity-mirror change after the last HGNC ingest leaves the
@@ -333,7 +333,8 @@ def validate_registry_is_current(
             location="mirrors/genes.tsv",
             message=(
                 f"mirrors/genes.tsv lacks {len(missing)} {noun} the registry derives from "
-                f"curation/chd_scope.yaml and the validity mirrors{more}: {shown}; "
+                "curation/chd_scope.yaml, curation/candidate_genes.yaml and the validity "
+                f"mirrors{more}: {shown}; "
                 "re-ingest hgnc or run `chd-atlas ingest --all`, or, when a ClinGen or "
                 "GenCC package moved it, `chd-atlas ingest --all --repin <id>=<dir>`; if "
                 "the pinned HGNC package lacks the gene, pin a newer HGNC release"

@@ -2,9 +2,10 @@
 
 The registry is every gene that a row of `mirrors/clingen_gene_validity.tsv`
 or `mirrors/gencc_submissions.tsv` names against a disease listed in
-`curation/chd_scope.yaml`, at any classification. It is deliberately wider than
-the genes the site publishes: a lookup table, so that widening the publication
-gate does not require re-mirroring.
+`curation/chd_scope.yaml`, at any classification, plus every gene nominated in
+`curation/candidate_genes.yaml`. It is deliberately wider than the genes the
+site publishes: a lookup table, so that widening the publication gate does not
+require re-mirroring.
 
 The deleted `scripts/convert_hgnc.py::_in_scope_genes` held the same rule. It
 read the scope ids with a regular expression over the YAML text; here they are
@@ -35,10 +36,12 @@ import polars as pl
 
 from chd_atlas.corpus import _Accumulator, _parse
 from chd_atlas.issues import Severity
+from chd_atlas.models.candidates import CandidateFile
 from chd_atlas.models.scope import ChdScopeFile
 from chd_atlas.tables import CLINGEN_VALIDITY, GENCC_SUBMISSIONS, read_table, validate_table
 
 SCOPE_FILE: Final = "curation/chd_scope.yaml"
+CANDIDATES_FILE: Final = "curation/candidate_genes.yaml"
 # What an absent validity mirror contributes to the derivation: no rows.
 ABSENT_MIRROR: Final = pl.DataFrame(schema={"gene": pl.String, "disease": pl.String})
 # The two validity mirrors, ClinGen first, relative to the repository root.
@@ -53,9 +56,17 @@ class RegistryUnavailable(Exception):
 
 
 def derive_registry(
-    scope_ids: Iterable[str], clingen: pl.DataFrame, gencc: pl.DataFrame
+    scope_ids: Iterable[str],
+    clingen: pl.DataFrame,
+    gencc: pl.DataFrame,
+    *,
+    nominated: Iterable[str],
 ) -> frozenset[str]:
-    """Every gene either mirror names against a disease in ``scope_ids``.
+    """Every gene either mirror names against a disease in ``scope_ids``, and ``nominated``.
+
+    ``nominated`` is the genes of `curation/candidate_genes.yaml`, which neither
+    mirror need name. It has no default: a caller that forgot it would drop every
+    candidate's rows from an ingest without a word.
 
     The frames are the two validity mirrors as `read_table` returns them. A row
     with no gene names nothing. A frame without a ``gene`` or ``disease``
@@ -63,7 +74,7 @@ def derive_registry(
     that reports instead of raising can catch one exception.
     """
     scope = sorted(set(scope_ids))
-    genes: set[str] = set()
+    genes: set[str] = set(nominated)
     for name, frame in (("clingen_validity", clingen), ("gencc_submissions", gencc)):
         missing = [column for column in ("gene", "disease") if column not in frame.columns]
         if missing:
@@ -80,7 +91,8 @@ def derive_registry_from_root(root: Path) -> frozenset[str]:
     ingest with one mirror absent writes the registry the other derives, and
     validation agrees with it (and reports the absence as TBL014); both absent
     derive nothing, which the ingest refuses. Raises `RegistryUnavailable` when
-    the scope file is missing, unreadable or fails `ChdScopeFile`, or when a mirror that is present
+    the scope file is missing, unreadable or fails `ChdScopeFile`, when a
+    nomination file that is present fails `CandidateFile`, or when a mirror that is present
     reports any error against its table schema (`validate_table`, which also
     covers a file polars cannot read). That is stricter than GEN006, which
     skips only a mirror it cannot read and leaves other schema errors to
@@ -97,8 +109,18 @@ def derive_registry_from_root(root: Path) -> frozenset[str]:
     if scope is None:
         problems = "; ".join(f"{issue.code} {issue.message}" for issue in acc.issues[:3])
         raise RegistryUnavailable(f"{SCOPE_FILE} cannot be read: {problems}")
+    nominated: list[str] = []
+    candidates_path = root / CANDIDATES_FILE
+    if candidates_path.is_file():
+        parsed = _parse(CandidateFile, candidates_path, acc)
+        if parsed is None:
+            problems = "; ".join(f"{issue.code} {issue.message}" for issue in acc.issues[:3])
+            raise RegistryUnavailable(f"{CANDIDATES_FILE} cannot be read: {problems}")
+        nominated = [str(entry.gene) for entry in parsed.candidates]
     clingen, gencc = read_validity_mirrors(root)
-    return derive_registry((str(entry.id) for entry in scope.diseases), clingen, gencc)
+    return derive_registry(
+        (str(entry.id) for entry in scope.diseases), clingen, gencc, nominated=nominated
+    )
 
 
 def read_validity_mirrors(root: Path) -> tuple[pl.DataFrame, pl.DataFrame]:

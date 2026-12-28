@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Final
 
 from chd_atlas.build.validity import gene_validity
+from chd_atlas.candidates import candidate_genes
 from chd_atlas.corpus import load_curation
 from chd_atlas.mane import read_mane_frame
 from chd_atlas.tables import TABLE_SCHEMAS, read_table
@@ -128,6 +129,9 @@ def literature_target(root: Path, symbol: str) -> LiteratureTarget:
     empty set when either is unreadable; reading them first keeps "unreadable"
     from reporting as "empty". A gene with no in-scope validity record gets a
     query with no disease names.
+
+    `published` means "its literature reaches a page", which is what the curators'
+    tools ask it for, so it is true for a candidate gene as well as a published one.
     """
     gene, approved, previous = resolve_symbol(root, symbol)
     corpus, _ = load_curation(root)
@@ -148,7 +152,8 @@ def literature_target(root: Path, symbol: str) -> LiteratureTarget:
     return LiteratureTarget(
         gene=gene,
         symbol=approved,
-        published=gene in published_genes,
+        published=gene in published_genes
+        or gene in candidate_genes(corpus.candidates, published_genes),
         query=build_query(approved, previous, diseases),
     )
 

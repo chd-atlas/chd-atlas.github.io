@@ -13,6 +13,7 @@ from ruamel.yaml.events import AliasEvent, NodeEvent, ScalarEvent
 from chd_atlas.fs import list_dir
 from chd_atlas.issues import Severity, ValidationIssue
 from chd_atlas.models.assertion import AssertionFile, LesionAssertion
+from chd_atlas.models.candidates import CandidateEntry, CandidateFile
 from chd_atlas.models.cohort import Cohort, CohortFile
 from chd_atlas.models.dataset import Dataset
 from chd_atlas.models.functional import FunctionalEvidence, FunctionalFile
@@ -41,6 +42,9 @@ class Corpus:
     phenotypes: tuple[PhenotypeTerm, ...] = ()
     datasets: tuple[Dataset, ...] = ()
     chd_scope: tuple[ScopeEntry, ...] = ()
+    # Every nomination in the file, including one the gate has since admitted;
+    # `candidates.candidate_genes` is what says which are candidates.
+    candidates: tuple[CandidateEntry, ...] = ()
     cohorts: tuple[Cohort, ...] = ()
     cardiac_phases: CardiacPhaseFile | None = None
     # One entry per `curation/literature/*.yaml`, filename-sorted. The path is
@@ -155,6 +159,7 @@ def unexpected_curation_entries(root: Path) -> list[ValidationIssue]:
 
     expected_files = {
         ".id_registry.yaml",
+        "candidate_genes.yaml",
         "cardiac_phases.yaml",
         "chd_scope.yaml",
         "cohorts.yaml",
@@ -273,6 +278,13 @@ def load_curation(root: Path) -> tuple[Corpus, list[ValidationIssue]]:
         if parsed_chd_scope is not None:
             chd_scope = tuple(parsed_chd_scope.diseases)
 
+    candidates: tuple[CandidateEntry, ...] = ()
+    candidates_path = curation / "candidate_genes.yaml"
+    if candidates_path.is_file():
+        parsed_candidates = _parse(CandidateFile, candidates_path, acc)
+        if parsed_candidates is not None:
+            candidates = tuple(parsed_candidates.candidates)
+
     cohorts: tuple[Cohort, ...] = ()
     cohorts_path = curation / "cohorts.yaml"
     if cohorts_path.is_file():
@@ -294,6 +306,7 @@ def load_curation(root: Path) -> tuple[Corpus, list[ValidationIssue]]:
         phenotypes=phenotypes,
         datasets=tuple(datasets),
         chd_scope=chd_scope,
+        candidates=candidates,
         cohorts=cohorts,
         cardiac_phases=cardiac_phases,
         literature=tuple(literature),

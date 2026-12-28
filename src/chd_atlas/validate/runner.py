@@ -11,13 +11,19 @@ import polars as pl
 
 from chd_atlas.build.identity import read_gene_identities
 from chd_atlas.build.validity import gene_validity, published_genes
+from chd_atlas.candidates import candidate_genes
 from chd_atlas.corpus import Corpus, load_curation, unexpected_curation_entries
 from chd_atlas.genes import GeneRegistry
 from chd_atlas.issues import Severity, ValidationIssue
 from chd_atlas.mane import EXONS_FILE, TRANSCRIPTS_FILE, read_mane_frame
 from chd_atlas.models.dataset import Dataset
 from chd_atlas.orphanet_scope import load_orphanet_tables, pinned_structural_phenotypes
-from chd_atlas.registry import ABSENT_MIRROR, RegistryUnavailable, derive_registry
+from chd_atlas.registry import (
+    ABSENT_MIRROR,
+    CANDIDATES_FILE,
+    RegistryUnavailable,
+    derive_registry,
+)
 from chd_atlas.tables import (
     CHD_CASE_SPLITS,
     PROFILE_QUANTILES,
@@ -37,6 +43,7 @@ from chd_atlas.validate.burden import (
     validate_burden_combined_references,
     validate_burden_references,
 )
+from chd_atlas.validate.candidates import validate_candidates
 from chd_atlas.validate.cell_types import validate_cell_type_profiles
 from chd_atlas.validate.gene_literature import validate_gene_literature
 from chd_atlas.validate.gene_synthesis import validate_gene_synthesis
@@ -752,7 +759,7 @@ def validate_repository(root: Path) -> ValidationReport:
         # registry that check is skipped, so the cause must be an error.
         literature_findings = [f for _, lit in corpus.literature for f in lit.findings]
         if (
-            corpus.assertions or corpus.functional or literature_findings
+            corpus.assertions or corpus.functional or literature_findings or corpus.candidates
         ) and not corpus.publications:
             issues.append(
                 ValidationIssue(
@@ -802,7 +809,9 @@ def validate_repository(root: Path) -> ValidationReport:
         if (
             burden_path.is_file()
             and not study_ids
-            and not (corpus.assertions or corpus.functional or literature_findings)
+            and not (
+                corpus.assertions or corpus.functional or literature_findings or corpus.candidates
+            )
         ):
             issues.append(
                 ValidationIssue(
@@ -847,8 +856,20 @@ def validate_repository(root: Path) -> ValidationReport:
         # `test_prf_references_run_on_both_scope_branches` pins that this
         # single call site is in fact reached on both the mirror-readable and
         # mirrors-missing (TBL012) branches.
-        # The gate's population, once, for PRF009 and GEN004 below.
+        # The gate's population, once. `with_page` adds the candidates, whose pages
+        # carry the same sections: PRF009, GEN004 and LIT013 ask which genes have a
+        # page, and only CND003 asks which ones the gate admits.
         published = _gate_published_genes(root, corpus)
+        with_page = published | candidate_genes(corpus.candidates, published)
+        issues.extend(
+            validate_candidates(
+                corpus.candidates,
+                location=root / CANDIDATES_FILE,
+                symbols=_symbol_registry(root) or None,
+                known_publications=study_ids or None,
+                published=published,
+            )
+        )
         # LIT001-LIT015. Same branch as the other reference checks: the
         # registries below come from the curation a failed load empties. Each
         # is passed as None when empty so a missing registry skips its own
@@ -856,7 +877,7 @@ def validate_repository(root: Path) -> ValidationReport:
         # findings cite. `symbols` is None when `_symbol_registry` is (a
         # missing or unreadable genes.tsv, which TBL008/TBL001 report) and also
         # when that registry is empty, through the `or None` below.
-        # `published or None`: `_gate_published_genes` returns an empty set
+        # `if published else None`: `_gate_published_genes` returns an empty set
         # when it degrades, and every file would then report LIT013. The
         # degrade is already an error elsewhere (its docstring: TBL000/TBL001
         # or the unmapped term's schema error), and LIT013 is only a warning,
@@ -871,7 +892,7 @@ def validate_repository(root: Path) -> ValidationReport:
                 known_publications=study_ids or None,
                 known_cohorts=cohort_ids or None,
                 burden_studies=burden_studies_by_gene(root),
-                published_genes=published or None,
+                published_genes=with_page if published else None,
                 mane=mane_frame,
             )
         )
@@ -889,7 +910,7 @@ def validate_repository(root: Path) -> ValidationReport:
                 # the first profiles mirror landed; the unit test passed `None`
                 # explicitly and so never exercised this call site.
                 known_genes=known_genes or None,
-                published_genes=published,
+                published_genes=with_page,
                 phases=corpus.cardiac_phases,
             )
         )
@@ -922,7 +943,7 @@ def validate_repository(root: Path) -> ValidationReport:
         # GEN004 naming the file, from `validate_identity_ids`.
         issues.extend(
             validate_identity_ids(
-                read_gene_identities(root), published, str(root / "mirrors" / "genes.tsv")
+                read_gene_identities(root), with_page, str(root / "mirrors" / "genes.tsv")
             )
         )
 
@@ -1070,7 +1091,9 @@ def validate_repository(root: Path) -> ValidationReport:
         if registry_frames is not None and genes_frame is not None:
             try:
                 derived = derive_registry(
-                    (str(entry.id) for entry in corpus.chd_scope), *registry_frames
+                    (str(entry.id) for entry in corpus.chd_scope),
+                    *registry_frames,
+                    nominated=(str(entry.gene) for entry in corpus.candidates),
                 )
             except RegistryUnavailable:
                 derived = None

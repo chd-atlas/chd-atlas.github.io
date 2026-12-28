@@ -918,6 +918,19 @@ def test_target_prints_the_gene_the_gate_and_the_query(root: Path) -> None:
     assert unpublished["query"] == BRCA1_LITERAL
 
 
+def test_target_answers_published_for_a_candidate(root: Path) -> None:
+    """The field means "its literature reaches a page", which a candidate's does."""
+    (root / "curation" / "candidate_genes.yaml").write_text(
+        "candidates:\n"
+        "  - gene: HGNC:1100\n"
+        "    symbol: BRCA1\n"
+        "    nominated_by: PMID:42230622\n"
+        "    reason: a test nomination\n"
+        "    nominated_on: 2026-12-28\n"
+    )
+    assert json.loads(_target(root, "BRCA1").output)["published"] is True
+
+
 def test_target_takes_only_in_scope_disease_names(root: Path) -> None:
     scope = (root / "curation" / "chd_scope.yaml").read_text()
     assert "MONDO:0005021" not in scope
