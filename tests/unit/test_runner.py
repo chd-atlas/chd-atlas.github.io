@@ -972,8 +972,8 @@ def test_an_unreadable_gene_registry_does_not_multiply_by_the_burden_mirror(
     begun (measured on a copy): the failure R13 exists to report from
     validate. Now one GEN004, and the build refuses before writing anything.
 
-    **And one GEN006** (feeds phase 2): the scope and the validity mirrors
-    still derive 187 genes, and the file lists none of them. One issue naming
+    **And one GEN006** (feeds phase 2): the scope, the nominations and the validity
+    mirrors still derive 191 genes, and the file lists none of them. One issue naming
     the cause, like GEN004, not one per gene.
     """
     root = _real_repo(tmp_path / "repo")
@@ -998,7 +998,7 @@ def test_an_unreadable_gene_registry_does_not_multiply_by_the_burden_mirror(
 
     assert [issue.code for issue in errors] == ["GEN004", "GEN006"]
     assert "the gene registry holds no gene rows" in errors[0].message
-    assert "lacks 187 genes" in errors[1].message
+    assert "lacks 191 genes" in errors[1].message
     out = tmp_path / "dist"
     with pytest.raises(BuildRefused, match="GEN004"):
         build_site(root, out)
@@ -1734,8 +1734,8 @@ def test_a_registry_missing_an_in_scope_gene_is_an_error(tmp_path: Path) -> None
         (
             Severity.ERROR,
             "mirrors/genes.tsv",
-            "mirrors/genes.tsv lacks 1 gene the registry derives from curation/chd_scope.yaml "
-            "and the validity mirrors: HGNC:9644" + _GEN006_TAIL,
+            "mirrors/genes.tsv lacks 1 gene the registry derives from curation/chd_scope.yaml, "
+            "curation/candidate_genes.yaml and the validity mirrors: HGNC:9644" + _GEN006_TAIL,
         )
     ]
     assert report.ok is False
@@ -1758,10 +1758,10 @@ def test_a_registry_missing_an_in_scope_gene_is_an_error(tmp_path: Path) -> None
     (issue,) = validate_registry_is_current(frozenset([*ids, "HGNC:9644"]), present)
     assert "HGNC:24" not in issue.message
     assert issue.message == (
-        "mirrors/genes.tsv lacks 12 genes the registry derives from curation/chd_scope.yaml "
-        "and the validity mirrors (first 10 of 12): HGNC:10004, HGNC:1152, HGNC:11592, "
-        "HGNC:11604, HGNC:12776, HGNC:143, HGNC:15802, HGNC:2697, HGNC:3239, HGNC:4179"
-        + _GEN006_TAIL
+        "mirrors/genes.tsv lacks 12 genes the registry derives from curation/chd_scope.yaml, "
+        "curation/candidate_genes.yaml and the validity mirrors (first 10 of 12): "
+        "HGNC:10004, HGNC:1152, HGNC:11592, HGNC:11604, HGNC:12776, "
+        "HGNC:143, HGNC:15802, HGNC:2697, HGNC:3239, HGNC:4179" + _GEN006_TAIL
     )
     assert validate_registry_is_current(frozenset(ids), pl.DataFrame({"symbol": ["X"]})) == []
 

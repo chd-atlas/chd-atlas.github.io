@@ -59,9 +59,9 @@ def test_a_file_whose_last_candidate_left_still_loads() -> None:
 def test_a_candidate_is_nominated_and_not_published() -> None:
     nominated = [
         CandidateEntry.model_validate(_entry()),
-        CandidateEntry.model_validate(_entry("HGNC:28234", "QRICH1")),
+        CandidateEntry.model_validate(_entry("HGNC:24713", "QRICH1")),
     ]
-    assert candidate_genes(nominated, {"HGNC:28234", "HGNC:11604"}) == {"HGNC:8632"}
+    assert candidate_genes(nominated, {"HGNC:24713", "HGNC:11604"}) == {"HGNC:8632"}
 
 
 def _issues(

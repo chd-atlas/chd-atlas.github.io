@@ -1,0 +1,48 @@
+# Genes a study nominates for congenital heart disease that no expert panel has
+# established. They are shown in the site's candidate section, apart from the
+# published genes, with the evidence for and against them and no classification.
+#
+# RULE: only a study in `NOMINATING_STUDIES` (src/chd_atlas/models/candidates.py)
+# may nominate a gene. Today that is PMID:42230622 alone, a study by an author of
+# this atlas, which every candidate's page says.
+#
+# `reason` transcribes what the study reports for the gene. It is not an argument
+# for the gene, and no person is named here.
+#
+# To add one: add its record, then run `chd-atlas ingest --all`, which writes the
+# gene's rows to the mirrors. When ClinGen or GenCC comes to support the gene for
+# a disease in scope, it is published as a gene instead, and validation asks for
+# its record here to be removed (CND003).
+candidates:
+  - gene: HGNC:8632
+    symbol: PBX1
+    nominated_by: PMID:42230622
+    reason: >-
+      Table 1: constrained missense variants in 6 syndromic and 3 non-syndromic
+      cases and in 6 controls; syndromic cases against controls, P = 7.73E-07,
+      FDR-adjusted P = 4.06E-03. Known CHD gene: no.
+    nominated_on: 2026-12-28
+  - gene: HGNC:10854
+    symbol: SHOX2
+    nominated_by: PMID:42230622
+    reason: >-
+      Table 1: constrained missense variants in 1 syndromic and 10 non-syndromic
+      cases and in 21 controls; non-syndromic cases against controls,
+      P = 1.81E-06, FDR-adjusted P = 1.98E-02. Known CHD gene: no.
+    nominated_on: 2026-12-28
+  - gene: HGNC:4532
+    symbol: HCAR1
+    nominated_by: PMID:42230622
+    reason: >-
+      Table 1: constrained missense variants in 2 syndromic and 9 non-syndromic
+      cases and in 18 controls; non-syndromic cases against controls,
+      P = 4.40E-06, FDR-adjusted P = 3.60E-02. Known CHD gene: no.
+    nominated_on: 2026-12-28
+  - gene: HGNC:24713
+    symbol: QRICH1
+    nominated_by: PMID:42230622
+    reason: >-
+      Table 1: high-confidence loss-of-function variants in 3 syndromic cases, no
+      non-syndromic case and no control; syndromic cases against controls,
+      P = 3.15E-05, FDR-adjusted P = 6.44E-02. Known CHD gene: no.
+    nominated_on: 2026-12-28

@@ -1391,7 +1391,7 @@ def test_ingest_all_survives_a_scope_shrink(pinned: Pinned, tmp_path: Path) -> N
     result = ingest_all(repo)
 
     counts = [(r.source_id, r.rows_written, r.rows_outside_registry) for r in result.results]
-    assert counts == [("hgnc", 187, 2), (SOURCE, 6, 6)]
+    assert counts == [("hgnc", 191, 2), (SOURCE, 6, 6)]
     assert result.pruned == tuple(
         PrunedRows(table, relative, ENO1, pinned.planted[relative])
         for relative, (table, _) in sorted(CONVERTER_ROWS.items())
@@ -1860,7 +1860,7 @@ def _entry(source_id: str, **changes: Any) -> dict[str, Any]:
 class Repinned:
     """ClinGen v1 (the committed rows), hgnc, toy_burden and Mondo pinned and cached; then v2.
 
-    The registry is the committed 187 genes (A). The hgnc package also carries
+    The registry is the committed 191 genes (A). The hgnc package also carries
     SLC11A1 (B) and A1BG (Z), the burden package six HGNC:10023 rows and the
     same six for SLC11A1, and the Mondo package every committed row plus
     yellow nail syndrome's, which its filter leaves out. Every mirror is then
@@ -2018,7 +2018,7 @@ def test_a_single_validity_ingest_that_grows_the_registry_refuses_and_names_repi
     assert excinfo.value.code == "ING010"
     header, gen004, *rest = excinfo.value.message.splitlines()
     assert header == "the repository fails validation with this package applied (2 error(s)):"
-    assert gen004.startswith(f"ERROR [GEN004] mirrors/genes.tsv: {SLC11A1} is published")
+    assert gen004.startswith(f"ERROR [GEN004] mirrors/genes.tsv: {SLC11A1} has a page on the site")
     assert rest == [
         "ERROR [GEN006] mirrors/genes.tsv: mirrors/genes.tsv lacks 1 gene the registry derives "
         f"from {SCOPE} and the validity mirrors: {SLC11A1}; re-ingest hgnc or run "

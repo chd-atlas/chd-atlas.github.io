@@ -169,7 +169,9 @@ def validate_identity_ids(
     published: Iterable[str],
     location: str,
 ) -> list[ValidationIssue]:
-    """GEN004: every published gene's identity ids, by the rule the build refuses a page on.
+    """GEN004: the identity ids of every gene with a page, by the rule the build refuses one on.
+
+    `published` is the published genes and the candidates, whose pages carry the same links.
 
     Owner decision 2026-10-26 (R13). `build/identity.py::external_links`
     refuses a published gene whose Ensembl or NCBI Gene id is missing or
@@ -225,7 +227,7 @@ def validate_identity_ids(
                     severity=Severity.ERROR,
                     location=location,
                     message=(
-                        f"{gene} is published and its gene page links gnomAD and ClinVar by "
+                        f"{gene} has a page on the site, which links gnomAD and ClinVar by "
                         f"these ids: {'; '.join(problems)}; the build refuses such a page"
                     ),
                 )

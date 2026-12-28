@@ -14,9 +14,10 @@ REPO_ROOT = Path(__file__).parent.parent.parent
 
 
 def test_the_derived_registry_is_the_committed_one() -> None:
-    """The derivation reproduces `mirrors/genes.tsv`'s 187 genes exactly.
+    """The derivation reproduces `mirrors/genes.tsv`'s 191 genes exactly.
 
-    Measured 2026-12-28 on the committed corpus (105 scope terms): 187 genes. The
+    Measured 2026-12-28 on the committed corpus (105 scope terms, 4 nominations): 191 genes,
+    187 of them named by a mirror. The
     ClinGen mirror names 137 of them against an in-scope disease and the GenCC
     mirror all 187, so 50 come from GenCC alone and none from ClinGen alone: on
     this corpus a derivation that ignored ClinGen would still pass here, which is
@@ -30,7 +31,7 @@ def test_the_derived_registry_is_the_committed_one() -> None:
 
     derived = derive_registry_from_root(REPO_ROOT)
 
-    assert len(committed) == 187
+    assert len(committed) == 191
     assert derived == committed
 
 

@@ -867,7 +867,9 @@ def _prf009_issues(
     genes_by_triple: dict[_Triple, set[str]],
     published_genes: set[str],
 ) -> list[ValidationIssue]:
-    """PRF009 -- a published gene missing a profiles row in a cell that was assayed.
+    """PRF009 -- a gene with a page missing a profiles row in a cell that was assayed.
+
+    `published_genes` is the published genes and the candidates.
 
     Inverts PRF002's question. `profile_quantiles` records which
     `(dataset, tissue, stage)` cells were actually assayed; for each one, a
@@ -881,9 +883,8 @@ def _prf009_issues(
     Checked against `published_genes`, never `known_genes`: the two are
     different sets and this function must not conflate them. A merely
     registered gene missing from one cell is unremarkable -- 67 of the
-    187-gene registry are not published at all (2026-12-28) -- while a
-    *published* one is a
-    gap on a page a reader can already reach.
+    191-gene registry have no page at all (2026-12-28) -- while one that has
+    a page is a gap a reader can already reach.
 
     **Grouped by assayed cell, not by gene or by (gene, cell) pair.** The
     realistic failure this guards against -- a converter that drops a
@@ -932,8 +933,8 @@ def _prf009_issues(
                     Severity.WARNING,
                     str(quantile_triple_path[triple]),
                     f"dataset '{dataset}' tissue '{tissue}' stage '{stage}' was assayed "
-                    f"(profile_quantiles has data for it), but {len(missing)} published "
-                    f"gene(s) have no profiles row here: {missing}",
+                    f"(profile_quantiles has data for it), but {len(missing)} "
+                    f"gene(s) with a page have no profiles row here: {missing}",
                 )
             )
     return issues

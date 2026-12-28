@@ -105,7 +105,7 @@ wrong by the next one.
   - `burden_rows` is the number of rare-variant statistics reaching a bundle, which is
     exactly the sum of every browse row's `burden_row_count`. It counts what a
     consumer can fetch, **not** what `mirrors/burden.tsv` holds: that file is
-    deliberately wider than the publication gate, and today 66 of its 186 genes
+    deliberately wider than the publication gate, and today 70 of its 190 genes
     publish no page.
   - `cohort_families` is the number of independent cohort families, the length
     of any bundle's `independent_datasets.families` array — the same for every
@@ -1029,13 +1029,13 @@ Published rare-variant statistics for the gene, one object per
 (study, cohort stratum, variant class, consequence class, frequency threshold).
 **1234 rows reach the API**, across 120 of the 120 published genes, from
 3 studies (PMID:34324492, PMID:40127276, PMID:42230622), contributing
-77, 222, 935 rows respectively. `mirrors/burden.tsv` holds 1,858 rows for 186 genes; the other 624,
-covering 66 genes, are for genes the site does not publish and reach no
-bundle and no page. They are held
+77, 222, 935 rows respectively. `mirrors/burden.tsv` holds 1,889 rows for 190 genes; the other 655,
+covering 70 genes, are for genes the site does not publish and reach no gene
+bundle and no gene page. They are held
 so that widening the publication gate later needs no re-mirroring — which is
 exactly what happened on 2026-08-06, when the gate widened from 23 genes to 92
 and 625 already-mirrored rows became fetchable with no change to the mirror.
-The same reason `mirrors/genes.tsv` registers 187 genes and 120 publish.
+The same reason `mirrors/genes.tsv` registers 191 genes and 120 publish.
 
 **Terms.** A *burden test* compares how often cases and controls carry
 qualifying rare variants in a gene (case-control). A *CNV burden* test does the
@@ -1158,7 +1158,7 @@ Six obligations, each of which is a wrong claim if you get it wrong:
    "∞" each say something the row does not.
 3. **An absent (stratum, consequence) cell is not a null result — but why it is
    absent is the study's rule, not the atlas's.** Read it per study rather than
-   as one law. For `PMID:42230622`, zero of its 1,477 mirror rows have no case
+   as one law. For `PMID:42230622`, zero of its 1,506 mirror rows have no case
    carrier *and* no control carrier, so a 2×2 of all zeros supports no test and
    that study emitted none. The other two do not follow the same rule:
    `PMID:34324492` tests one consequence class by construction (CNV deletions),
@@ -2270,11 +2270,12 @@ rows already carry their own `gene` column, so a consumer filters one way
 everywhere. Where the two exist side by side they agree; `genes` is the one
 `count` is built from.
 
-`mirrors/genes.tsv` holds 187 rows — exactly the genes ClinGen or GenCC curates
+`mirrors/genes.tsv` holds 191 rows — exactly the 187 genes ClinGen or GenCC curates
 within the scope `curation/chd_scope.yaml` declares, of which 120 clear the
-publication gate — across ten columns. The six identity columns (`name`,
+publication gate, and the 4 nominated in `curation/candidate_genes.yaml` — across ten
+columns. The six identity columns (`name`,
 `locus`, `ensembl_gene`, `ncbi_gene`, `uniprot`, `mane_select`) are populated on
-all 187 rows (re-measured 2026-12-28). **All ten columns reach a published byte
+all 191 rows (re-measured 2026-12-28). **All ten columns reach a published byte
 since `2.17`**; before it, `ensembl_gene`, `ncbi_gene`, `locus`, `uniprot` and
 `mane_select` reached none. `hgnc_id` and `symbol` are published on every gene
 bundle and index row; `name`, `aliases` and — since `2.13` — `prev_symbols` are
@@ -2926,8 +2927,8 @@ fraction of a frame.
   authority under the rule above. Deliberately not the assertion set: keyed on
   that, the index would hold one record while the site published 120 bundles, so
   a visitor typing GATA4 would get nothing while `genes/HGNC_4173.json` was
-  being served. Deliberately not the 187-gene mirror registry either, which
-  would offer 67 results whose `path` names a bundle no builder wrote. A gene outside the
+  being served. Deliberately not the 191-gene mirror registry either, which
+  would offer 71 results whose `path` names a bundle no builder wrote. A gene outside the
   published set is not searchable because it has no page to open.
 - **A search record carries no curation or confidence signal.** `kind`, `id`,
   `label`, `path` and `terms` are the whole record — there is no
