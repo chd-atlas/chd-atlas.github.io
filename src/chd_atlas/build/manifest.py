@@ -523,7 +523,12 @@ from chd_atlas.corpus import Corpus
 #
 # 2.25 (additive): `unclear` zygosity and phase, `variants[].unclear`, and
 # `review_settled_by` on findings and variants.
-SCHEMA_VERSION: Final = "2.25"
+#
+# 2.26 (additive): `candidates/index.json` and `candidates/<slug>.json`, `counts`
+# gains `candidate_genes` and `candidate_findings`, and the search index gains
+# records of kind `candidate_gene`. Every count of genes keeps counting
+# published genes only.
+SCHEMA_VERSION: Final = "2.26"
 
 # What `status` publishes today. A literal rather than something derived from
 # the corpus, unlike every field in `counts`: there is no measurement of "is

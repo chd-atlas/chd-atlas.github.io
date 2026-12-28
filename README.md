@@ -110,7 +110,7 @@ The package is refused with `ING015` if any table cell's parsed value begins wit
 the same in a committed mirror as `TBL013` (the CSV reader would otherwise merge rows silently).
 It is refused with `ING016` if its version equals the pinned one but its manifest bytes differ: a version names one set of bytes.
 Only the `hgnc` package ships the `genes` table, always keyed by `hgnc_id` (`ING009`); its ingest writes
-`mirrors/genes.tsv` filtered to the registry the atlas derives from `curation/chd_scope.yaml` and the two validity mirrors.
+`mirrors/genes.tsv` filtered to the registry the atlas derives from `curation/chd_scope.yaml`, `curation/candidate_genes.yaml` and the two validity mirrors.
 `validate` reports a gene that registry holds and `mirrors/genes.tsv` lacks as `GEN006`; re-ingest `hgnc` or run
 `chd-atlas ingest --all` to clear it, or, when a ClinGen or GenCC package brought the gene in,
 `chd-atlas ingest --all --repin <id>=<dir>` (below); if the pinned HGNC package lacks the gene, pin a newer
@@ -140,6 +140,21 @@ registry lost, then one validation. The registry-slice caveat of a scope
 growth applies here too. If anything fails, `mirrors/` is restored and the new version's
 cache directory removed, unless DIR is that directory (where `gh release download` put
 it), which is kept as it was.
+
+## Nominating a candidate gene
+
+A gene that a study suggests for congenital heart disease, and that neither ClinGen nor GenCC
+supports, can be listed as a candidate. It gets a page under `candidates/`, apart from the
+published genes, with the evidence for and against it and no classification.
+
+Add an entry to `curation/candidate_genes.yaml`: the gene's HGNC id and symbol, the study
+(`nominated_by`), a `reason` stating what that study reports, and the date. The study must be one
+listed in `NOMINATING_STUDIES` (`src/chd_atlas/models/candidates.py`) and registered in
+`curation/publications.yaml` (`CND002`). Then run `chd-atlas ingest --all`, as after a scope growth:
+the gene joins the registry, so its rows have to be mirrored.
+
+`validate` warns with `CND003` when ClinGen or GenCC has come to support a nominated gene. The gene is
+then published like any other and is no longer a candidate, and its entry can be removed.
 
 ## Curating literature
 

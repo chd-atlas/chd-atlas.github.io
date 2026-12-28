@@ -2021,7 +2021,8 @@ def test_a_single_validity_ingest_that_grows_the_registry_refuses_and_names_repi
     assert gen004.startswith(f"ERROR [GEN004] mirrors/genes.tsv: {SLC11A1} has a page on the site")
     assert rest == [
         "ERROR [GEN006] mirrors/genes.tsv: mirrors/genes.tsv lacks 1 gene the registry derives "
-        f"from {SCOPE} and the validity mirrors: {SLC11A1}; re-ingest hgnc or run "
+        f"from {SCOPE}, curation/candidate_genes.yaml and the validity mirrors: {SLC11A1}; "
+        "re-ingest hgnc or run "
         "`chd-atlas ingest --all`, or, when a ClinGen or GenCC package moved it, "
         "`chd-atlas ingest --all --repin <id>=<dir>`; if the pinned HGNC package lacks the "
         "gene, pin a newer HGNC release",

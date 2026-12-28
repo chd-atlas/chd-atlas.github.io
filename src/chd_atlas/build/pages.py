@@ -110,6 +110,7 @@ from chd_atlas.build.gene_literature import (
 from chd_atlas.build.identity import EMPTY_IDENTITY, GeneIdentity, external_links
 from chd_atlas.build.paths import (
     GENE_INDEX_PAGE,
+    candidate_page_path,
     gene_bundle_path,
     gene_page_path,
     register_page_path,
@@ -2030,6 +2031,39 @@ def _card_synthesis(
     )
 
 
+def _identity_block(gene: str, identity: GeneIdentity) -> str:
+    """Who the gene is: approved name, locus, MANE Select transcript and the link row (D52).
+
+    Shared with the candidate pages. `external_links` raises for a gene missing
+    the ids its first two links are keyed on.
+    """
+    links = external_links(gene, identity)
+    details = [identity.locus] if identity.locus else []
+    if identity.mane_select:
+        details.append(f"MANE Select {identity.mane_select}")
+    return (
+        (f"<p>{html.escape(identity.name)}</p>" if identity.name else "")
+        + (f"<p>{html.escape(' · '.join(details))}</p>" if details else "")
+        + '<p class="xrefs">'
+        + " · ".join(
+            f'<a href="{html.escape(link.href)}">{html.escape(link.label)}</a>' for link in links
+        )
+        + "</p>"
+    )
+
+
+def _listed_records(
+    gene_validity: GeneValidity,
+) -> tuple[list[ValidityRecord], list[ValidityRecord]]:
+    """The records a validity table lists: the panels', then the submitters'.
+
+    ClinGen's own GenCC copy of a panel record is left out (`_repeats_the_panel`).
+    """
+    panel = [r for r in gene_validity.records if r.source is ValiditySource.CLINGEN]
+    submitted = [r for r in gene_validity.records if r.source is ValiditySource.GENCC]
+    return panel, [r for r in submitted if not _repeats_the_panel(r, panel)]
+
+
 def _rail(
     gene: str,
     symbol: str,
@@ -2123,22 +2157,7 @@ def _rail(
     if fact.has_source_discordance:
         chips.append(chip("sources disagree", kind="warn", title=_SOURCE_DISCORDANCE_TITLE))
 
-    identity_block = ""
-    if identity is not None:
-        links = external_links(gene, identity)
-        details = [identity.locus] if identity.locus else []
-        if identity.mane_select:
-            details.append(f"MANE Select {identity.mane_select}")
-        identity_block = (
-            (f"<p>{html.escape(identity.name)}</p>" if identity.name else "")
-            + (f"<p>{html.escape(' · '.join(details))}</p>" if details else "")
-            + '<p class="xrefs">'
-            + " · ".join(
-                f'<a href="{html.escape(link.href)}">{html.escape(link.label)}</a>'
-                for link in links
-            )
-            + "</p>"
-        )
+    identity_block = "" if identity is None else _identity_block(gene, identity)
     bundle = gene_bundle_path(HgncId(gene))
     literature_line = _card_literature(
         literature["tallies"], len(open_questions(literature["findings"])), register
@@ -2274,12 +2293,10 @@ def _validity_section(
     published genes have no ClinGen or GenCC record for any disease outside
     scope, so "is not" would be false on 43 pages.
     """
-    panel = [r for r in gene_validity.records if r.source is ValiditySource.CLINGEN]
-    submitted = [r for r in gene_validity.records if r.source is ValiditySource.GENCC]
-    listed = [r for r in submitted if not _repeats_the_panel(r, panel)]
+    panel, listed = _listed_records(gene_validity)
     panel_rows = [_validity_row(record, symbol) for record in panel]
     listed_rows = [_validity_row(record, symbol) for record in listed]
-    folded = len(listed) < len(submitted)
+    folded = len(panel) + len(listed) < len(gene_validity.records)
     clingen_listed = any(record.submitter == "ClinGen" for record in listed)
     rows = panel_rows + listed_rows
     return (
@@ -2819,8 +2836,13 @@ def _burden_section(
     families: tuple[frozenset[str], ...] = (),
     axes: tuple[tuple[str, str], ...] = (),
     combined: Sequence[CombinedRow] = (),
+    *,
+    has_card: bool = True,
 ) -> str:
     """Published rare-variant burden, one table per study.
+
+    `has_card` is false on a candidate's page, which has no summary card, so the
+    note comparing the matrix with the card is left out there.
 
     Three things this section has to say that the numbers alone do not, each of
     which a reader would otherwise get wrong:
@@ -2991,7 +3013,7 @@ def _burden_section(
 
     matrix = _evidence_matrix(rows, families, axes, publications)
     # The card lists a row exactly when one survives (`_card_rare_variants`).
-    lead_differs = any(survives_own_correction(row) for row in rows)
+    lead_differs = has_card and any(survives_own_correction(row) for row in rows)
 
     # THE FOLD RULE. A caveat may fold if it is *general* -- true on every gene
     # page, teaching how to read the table. It must stay visible if it is
@@ -7577,8 +7599,12 @@ def build_register_pages(
     published: Collection[str],
     symbols: Mapping[str, str],
     publications: Mapping[str, Publication],
+    candidates: Collection[str] = (),
 ) -> None:
     """Emit `register/<slug>.html`: a gene's open literature questions.
+
+    A candidate gene has a register on the same terms, linking back to its
+    candidate page.
 
     One page per published gene with at least one open question on its
     approved findings, none otherwise. `literature` holds every gene's record,
@@ -7593,7 +7619,7 @@ def build_register_pages(
     Every anchor is visible (no `<details>`), so a "why" link on the gene page
     always lands on a row naming its record. Every curator string is escaped.
     """
-    for gene in sorted(gene for gene in literature if gene in published):
+    for gene in sorted(g for g in literature if g in published or g in candidates):
         findings = literature[gene]["findings"]
         questions = open_questions(findings)
         if not questions:
@@ -7624,10 +7650,15 @@ def build_register_pages(
                     )
                 )
             )
-        slug_page = html.escape(f"../{gene_page_path(HgncId(gene))}")
+        path, kind = (
+            (candidate_page_path(HgncId(gene)), "candidate")
+            if gene in candidates
+            else (gene_page_path(HgncId(gene)), "gene")
+        )
+        slug_page = html.escape(f"../{path}")
         body = (
             f"<h1>{html.escape(symbol)} register</h1>"
-            f'<p><a href="{slug_page}">{html.escape(symbol)} gene page</a></p>'
+            f'<p><a href="{slug_page}">{html.escape(symbol)} {kind} page</a></p>'
             f"<p>{html.escape(_REGISTER_INTRO)}</p>"
             f'<h2 id="questions">Open questions ({len(questions)})</h2>'
             '<div class="scroll">'

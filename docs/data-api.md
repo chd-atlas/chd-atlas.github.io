@@ -50,7 +50,8 @@ What the build produced, and a checksum for every file in it.
 {
   "counts": {
     "assertions": 2, "burden_combined": 111, "burden_rows": 1234,
-    "burden_surviving_genes": 32, "cell_type_datasets": 1, "cell_type_genes": 118,
+    "burden_surviving_genes": 32, "candidate_findings": 0, "candidate_genes": 4,
+    "cell_type_datasets": 1, "cell_type_genes": 118,
     "cohort_families": 2, "cohorts": 20, "datasets": 2, "featured": 1, "functional": 0,
     "genes": 120, "literature_findings": 102, "literature_genes": 3, "phenotypes": 8, "profile_datasets": 1, "profile_genes": 120,
     "publications": 93, "scope_terms": 105
@@ -59,7 +60,7 @@ What the build produced, and a checksum for every file in it.
     "genes/index.json": "sha256:<64 hex>",
     "publications.json": "sha256:<64 hex>"
   },
-  "schema_version": "2.25",
+  "schema_version": "2.26",
   "source_commit": "<40-hex commit sha, or null outside a git checkout>",
   "status": "in-development"
 }
@@ -94,7 +95,7 @@ wrong by the next one.
   classification rather than on curation done here. Read `atlas_curation` on the
   browse row to tell the two apart.
 
-  The other eleven keys are computed by the build, and the first three below were
+  The other thirteen keys are computed by the build, and the first three below were
   added because the object read as a census of the atlas while describing only
   its curation: through `2.6` it published `assertions: 1, datasets: 0,
   functional: 0` for a site serving 23 genes and 290 burden statistics — the
@@ -102,11 +103,12 @@ wrong by the next one.
 
   - `genes` is the published population — the number of gene bundles, and the
     length of `genes/index.json`'s `genes` array.
-  - `burden_rows` is the number of rare-variant statistics reaching a bundle, which is
+  - `burden_rows` is the number of rare-variant statistics reaching a published
+    gene's bundle, which is
     exactly the sum of every browse row's `burden_row_count`. It counts what a
     consumer can fetch, **not** what `mirrors/burden.tsv` holds: that file is
     deliberately wider than the publication gate, and today 70 of its 190 genes
-    publish no page.
+    are not published, four of them [candidates](#candidatesindexjson).
   - `cohort_families` is the number of independent cohort families, the length
     of any bundle's `independent_datasets.families` array — the same for every
     gene by construction. It is deliberately not named `independent_datasets`,
@@ -140,8 +142,12 @@ wrong by the next one.
   - `literature_findings` (since `2.21`) is the number of approved findings in
     those bundles. Today three genes carry a literature record, MMP21, NR2F2 and
     TBX5, with 102 approved findings between them.
+  - `candidate_genes` (since `2.26`) is the number of rows of
+    [`candidates/index.json`](#candidatesindexjson). It is not part of `genes`.
+  - `candidate_findings` (since `2.26`) is the number of approved literature
+    findings on those genes. It is not part of `literature_findings`.
 
-  Each of the eleven counts only what the published genes' bundles carry, except
+  Each of the other eleven counts only what the published genes' bundles carry, except
   `cohort_families`, which groups the whole burden mirror's cohorts: restricting
   it to the published genes could split one family into what then reads as two
   independent ones. `index.html` states these six keys too: `genes`,
@@ -317,6 +323,11 @@ wrong by the next one.
   Additive.
   `2.25` added `review_settled_by` to every finding and variant, `unclear` to
   every variant, and the value `unclear` to `zygosity` and `phase`. Additive.
+  `2.26` added [`candidates/index.json`](#candidatesindexjson) and
+  [`candidates/<slug>.json`](#candidatesslugjson), `candidate_genes` and
+  `candidate_findings` to `counts`, and records of kind `candidate_gene` to
+  [`search/index.json.gz`](#searchindexjsongz). Every count of genes still counts
+  published genes only. Additive.
 - `status` is the atlas's own readiness, so a program can read it without
   scraping `index.html`'s prose. Today it is always `"in-development"` — one
   curated gene-disease assertion alongside mirrored ClinGen/GenCC validity for
@@ -328,7 +339,7 @@ wrong by the next one.
 ## The site root: `index.html`
 
 The page a person opens directly rather than fetches as JSON, and the entry
-point to the other 125. It carries the same development-status and
+point to the other 130. It carries the same development-status and
 research-use statement `status` above is the machine-readable half of, as every
 page does, and is a doorway rather than the census (since 2026-10-27): it says
 what the atlas is, states the figures a first-time reader needs, and sends
@@ -364,8 +375,10 @@ request, no build timestamp, byte-identical between two builds of one commit
 like everything else here.
 
 **Every page is checksummed in `manifest.json` exactly like a payload.** The
-build behind this document publishes 126 of them — this one, `genes/index.html`,
-[`methods.html`](#methodshtml), one per published gene and one register per published gene with an open literature question — and each has an entry
+build behind this document publishes 131 of them — this one, `genes/index.html`,
+`candidates/index.html`, [`methods.html`](#methodshtml), one per published gene, one per
+candidate gene, and one register per gene of either kind with an open literature
+question — and each has an entry
 in `files` giving the sha256 of the bytes served at it. A page is published
 output, so it is verifiable output.
 
@@ -374,7 +387,7 @@ output, so it is verifiable output.
 "How to read this atlas": the explanation every gene page assumes, written once
 at the site root rather than repeated on each page (design decision D50), and
 linked from the navigation bar on every page and from the foot of every gene
-page's card, as *How to read this page*. It has eight sections, in this order,
+page's card, as *How to read this page*. It has nine sections, in this order,
 and each carries an `id`, so a page can link the paragraph it shortens.
 
 - `#scope` states in full the rule that admits a gene to this atlas and the rule
@@ -382,6 +395,8 @@ and each carries an `id`, so a page can link the paragraph it shortens.
   glossed from ClinGen's Gene-Disease Validity SOP, and where a disputed or
   refuted record is listed. The gene index and every gene page carry a one-line
   short form of the rule that links here.
+- `#candidates` says how a gene enters and leaves the candidate section, which
+  studies may nominate one, and that no finding recorded here moves it.
 - `#validity` says how a gene page lists the mirrored validity records: in two
   groups, which of ClinGen's own GenCC copies are listed, and that a record for
   a disease outside this atlas's remit is not shown. Every gene page's validity
@@ -2170,10 +2185,139 @@ the slug rule stays an implementation detail (see
 
 ## `register/<slug>.html`
 
-One HTML page per published gene that has at least one open question on its
-approved literature findings, and none for any other gene. It lists each question
+One HTML page per published or candidate gene that has at least one open question
+on its approved literature findings, and none for any other gene. It lists each question
 with its reason and what would settle it. It is a view of the gene bundle's
 `literature.findings` and of `publications.json`; it publishes no data of its own.
+
+## `candidates/index.json`
+
+**A candidate is not a congenital heart disease gene in this atlas.** A study
+suggests it, no expert panel has established it, and the rule that admits a gene
+([`methods.html`](#methodshtml)'s `#scope`) does not admit it. Candidates are
+never in `genes/`, and no count of genes in this API includes them. Do not merge
+this list into a list of genes from [`genes/index.json`](#genesindexjson).
+
+The example is PBX1's row; the file holds one per candidate, in symbol order.
+
+```json
+{
+  "notice": "No expert panel has established these genes for congenital heart disease. Each page collects evidence for and against; none is a classification.",
+  "candidates": [
+    {
+      "gene": "HGNC:8632",
+      "symbol": "PBX1",
+      "nominated_by": "PMID:42230622",
+      "by_atlas_author": true,
+      "finding_count": 0,
+      "finding_count_without_atlas_author": 0,
+      "burden_row_count": 7,
+      "other_diseases": [
+        "congenital anomalies of kidney and urinary tract syndrome with or without hearing loss, abnormal ears, or developmental delay"
+      ],
+      "bundle": "candidates/HGNC_8632.json"
+    }
+  ]
+}
+```
+
+Today four genes are listed: HCAR1, PBX1, QRICH1 and SHOX2.
+
+- `notice` is the statement the page prints first. Show it wherever the list is
+  shown.
+- `nominated_by` is the study that suggests the gene, and `by_atlas_author` says
+  whether an author of this atlas wrote it. A curator nominates a gene, with a
+  reason, from a study the atlas accepts as a source of candidates; no
+  statistical result nominates one by itself.
+- `finding_count` is the number of approved literature findings, and
+  `finding_count_without_atlas_author` how many of them come from a study with no
+  atlas author. Both count findings that support the gene and findings that do
+  not. Neither they, nor `burden_row_count`, nor the order of the rows ranks a
+  candidate.
+- `other_diseases` names the diseases outside this atlas's scope that ClinGen or a
+  GenCC submitter has assessed the gene for, whatever the classification was. None
+  is congenital heart disease.
+- A candidate leaves this file, and enters `genes/`, when ClinGen or GenCC
+  supports it under the same rule as every other gene. No finding recorded here
+  can move it. **So a candidate's path is not permanent:** look the gene up here
+  or in `genes/index.json` rather than keeping its `bundle`.
+
+`candidates/index.html` is the same list as a page. It is written, and says that no
+gene is nominated, when the file lists none.
+
+## `candidates/<slug>.json`
+
+**A candidate is not a congenital heart disease gene in this atlas.** This is the
+evidence for and against one, with no conclusion drawn from it. PBX1's, below, with
+every top-level key; the arrays and objects marked `…` are abridged.
+
+```json
+{
+  "gene": "HGNC:8632",
+  "symbol": "PBX1",
+  "status": "candidate",
+  "notice": "Candidate gene. No expert panel has established this gene for congenital heart disease. This page collects evidence for and against; it is not a classification.",
+  "nomination": {
+    "by_atlas_author": true,
+    "nominated_by": "PMID:42230622",
+    "nominated_on": "2026-12-28",
+    "reason": "Table 1: constrained missense variants in 6 syndromic and 3 non-syndromic cases and in 6 controls; syndromic cases against controls, P = 7.73E-07, FDR-adjusted P = 4.06E-03. Known CHD gene: no."
+  },
+  "identity": {
+    "ensembl_gene": "ENSG00000185630",
+    "locus": "1q23.3",
+    "mane_select": "NM_002585.4",
+    "name": "PBX homeobox 1",
+    "ncbi_gene": 5087,
+    "uniprot": "P40424"
+  },
+  "validity": {
+    "has_source_discordance": false,
+    "records": [],
+    "state": "uncurated"
+  },
+  "other_validity": {
+    "has_source_discordance": false,
+    "records": [
+      "…"
+    ],
+    "state": "expert_curated"
+  },
+  "literature": {
+    "…": "…"
+  },
+  "burden": [
+    "…"
+  ],
+  "burden_combined": [],
+  "independent_datasets": {
+    "…": "…"
+  },
+  "expression_profile": {
+    "…": "…"
+  },
+  "cell_type_expression": {
+    "datasets": []
+  }
+}
+```
+
+- `status` is always `"candidate"`, so a program that meets this object without its
+  path can tell it from a gene's.
+- `validity` holds the in-scope records, as on [a gene](#the-bundles-validity-object-mirrored-attributed-never-authored-here):
+  a panel that disputed the gene for congenital heart disease is here. It never
+  holds enough to admit the gene, or the gene would not be a candidate.
+- `other_validity` holds the records for diseases **outside** this atlas's scope,
+  which a gene's bundle does not carry. A `definitive` here is about the disease on
+  the record. PBX1's is for a kidney and urinary tract syndrome; never show it
+  without the disease.
+- `literature`, `burden`, `burden_combined`, `independent_datasets`,
+  `expression_profile` and `cell_type_expression` are the objects a gene's bundle
+  carries, built by the same code, and are documented there.
+- There is no `headline_confidence`, no `lesion_groups` and no `assertions`: those
+  state a conclusion about a gene, and there is none to state.
+
+`candidates/<slug>.html` is the same content as a page.
 
 ## `omics/<modality>/<accession>.json`
 
@@ -2882,7 +3026,7 @@ that object carries the attribution obligation, as for HPO. Other entries carry 
 
 ## `search/index.json.gz`
 
-A flat array of records over genes, publications and phenotypes. Deliberately
+A flat array of records over genes, candidate genes, publications and phenotypes. Deliberately
 not an inverted index: at this corpus size a client filters the whole array in a
 fraction of a frame.
 
@@ -2928,8 +3072,11 @@ fraction of a frame.
   that, the index would hold one record while the site published 120 bundles, so
   a visitor typing GATA4 would get nothing while `genes/HGNC_4173.json` was
   being served. Deliberately not the 191-gene mirror registry either, which
-  would offer 71 results whose `path` names a bundle no builder wrote. A gene outside the
-  published set is not searchable because it has no page to open.
+  would offer 67 results whose `path` names a bundle no builder wrote. A gene that
+  is neither published nor a candidate is not searchable because it has no page to open.
+- **A candidate gene has a record of its own kind**, `candidate_gene` (since `2.26`),
+  whose `path` is its [candidate bundle](#candidatesslugjson). Label it as a candidate:
+  a client that shows every hit as a gene would present it as an established one.
 - **A search record carries no curation or confidence signal.** `kind`, `id`,
   `label`, `path` and `terms` are the whole record — there is no
   `headline_confidence`, no `validity_state`, no `atlas_curation` and no

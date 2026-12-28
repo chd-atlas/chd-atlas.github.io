@@ -976,16 +976,16 @@ def test_the_literature_census_is_published_under_its_own_keys(
     """
     monkeypatch.setattr(
         "chd_atlas.build.runner.literature_census",
-        lambda literature, published: LiteratureCensus(genes=6, findings=4),
+        lambda literature, published: LiteratureCensus(genes=6, findings=5),
     )
     out = tmp_path / "patched"
     build_site(repo, out)
     counts = json.loads((out / "manifest.json").read_text())["counts"]
     others = {key: value for key, value in counts.items() if not key.startswith("literature_")}
     assert 6 not in others.values()
-    assert 4 not in others.values()
+    assert 5 not in others.values()
     assert counts["literature_genes"] == 6
-    assert counts["literature_findings"] == 4
+    assert counts["literature_findings"] == 5
 
 
 def test_a_publication_only_an_unapproved_finding_cites_is_withheld_from_the_build(

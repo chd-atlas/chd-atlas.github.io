@@ -142,6 +142,7 @@ def test_the_page_sits_at_the_site_root_under_its_own_title(page: str) -> None:
     # gene-page order: a curated gene's evidence follows its validity table).
     assert re.findall(r'<h2 id="([^"]+)"', page) == [
         "scope",
+        "candidates",
         "validity",
         "curated-evidence",
         "rare-variants",
@@ -150,7 +151,7 @@ def test_the_page_sits_at_the_site_root_under_its_own_title(page: str) -> None:
         "literature",
         "literature-variants",
     ]
-    assert page.count("<h2") == 8
+    assert page.count("<h2") == 9
     # The page's own account of what it holds (CLAUDE.md section 4.29: a
     # summary that omits what the page publishes passes every other check).
     # The cohort list joined it on 2026-10-26, and the same day it stopped
@@ -160,11 +161,29 @@ def test_the_page_sits_at_the_site_root_under_its_own_title(page: str) -> None:
     # and the curated evidence with its own section (E3).
     assert (
         "<p>What every gene page assumes, written once: which genes are here and what each "
-        "classification means, how the validity records are listed, what the atlas's own "
-        "curated evidence is, how to read the rare-variant results, every sample collection "
-        "the rare-variant results name, how to read the developmental expression "
-        "figures, and what the literature section of a gene page records.</p>"
+        "classification means, what a candidate gene is, how the validity records are listed, "
+        "what the atlas's own curated evidence is, how to read the rare-variant results, every "
+        "sample collection the rare-variant results name, how to read the developmental "
+        "expression figures, and what the literature section of a gene page records.</p>"
     ) in page
+
+
+def test_the_candidates_section_states_what_moves_a_gene_and_what_cannot(page: str) -> None:
+    """The entry and exit rules, and the studies the loader accepts, by name and link."""
+    section = page[page.index('<h2 id="candidates"') : page.index('<h2 id="validity"')]
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", section)).split())
+    for sentence in (
+        "no count of published genes includes them",
+        "A curator nominates the gene, with a reason, from a study this atlas accepts as a "
+        "source of candidates. At present that is PMID:42230622 .",
+        "A statistical result does not nominate a gene by itself.",
+        "A candidate becomes a published gene when ClinGen or GenCC supports it under the rule "
+        "above, and only then. No finding recorded here can move it.",
+        "only an expert panel can say whether an association is established",
+    ):
+        assert sentence in text, sentence
+    assert 'href="https://pubmed.ncbi.nlm.nih.gov/42230622/"' in section
+    assert 'href="candidates/index.html"' in section
 
 
 def test_scope_states_the_rule_that_admits_a_gene_in_full(page: str) -> None:

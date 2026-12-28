@@ -150,31 +150,35 @@ def test_every_html_page_the_build_writes_carries_the_research_use_notice(site: 
     stray page that was, which is what this guards, and it does not fail merely
     because the population moved.
 
-    `+ 3` since 2026-10-26: `methods.html`, the site's reading notes (D50), is
-    the third page that is not a gene's.
+    `+ 4`: the landing page, the browse page, `methods.html` (D50) and, since
+    2026-12-28, the list of candidate genes, which is written with no candidate too.
 
-    Plus one register page (`register/`) per published gene whose approved
+    Plus one page per candidate gene, and one register page (`register/`) per
+    published or candidate gene whose approved
     findings carry a review mark or an `unclear` entry, read from the bundles and
     never from `register/` itself, so a stray register -- one for an unpublished
     gene, or for a gene with no open question -- fails the count.
     """
     pages = sorted(site.rglob("*.html"))
     bundles = sorted((site / "genes").glob("HGNC_*.json"))
+    candidates = sorted((site / "candidates").glob("HGNC_*.json"))
     registers = sum(
         any(
             finding["review_status"] is not None
             or any(v["review_status"] is not None or v["unclear"] for v in finding["variants"])
             for finding in json.loads(bundle.read_text(encoding="utf-8"))["literature"]["findings"]
         )
-        for bundle in bundles
+        for bundle in (*bundles, *candidates)
     )
-    expected = len(bundles) + 3 + registers
+    expected = len(bundles) + len(candidates) + 4 + registers
 
     assert len(bundles) > 1, "the build published no gene bundles; the fixture is broken"
+    assert candidates, "the build lists no candidate gene; its pages go uncounted"
     assert registers > 0, "no published gene carries an open question; the count is vacuous"
     assert len(pages) == expected, (
-        f"expected {expected} HTML pages (1 landing + 1 browse + 1 methods + "
-        f"{len(bundles)} gene pages + {registers} registers), found {len(pages)}"
+        f"expected {expected} HTML pages (1 landing + 1 browse + 1 methods + 1 candidate list + "
+        f"{len(bundles)} gene pages + {len(candidates)} candidate pages + {registers} registers), "
+        f"found {len(pages)}"
     )
     for page in pages:
         assert RESEARCH_USE_NOTICE in page.read_text(encoding="utf-8"), (
@@ -240,6 +244,7 @@ def test_the_seed_gene_and_its_manuscript_render_from_the_payloads_alone(site: P
 
     assert {record["kind"] for record in _search_records(site)} == {
         "gene",
+        "candidate_gene",
         "publication",
         "phenotype",
     }

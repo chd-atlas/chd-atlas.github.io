@@ -292,6 +292,7 @@ def _render(
     burden_counts: Mapping[str, int] | None = None,
     publications: Mapping[str, Publication] | None = None,
     identities: Mapping[str, GeneIdentity] | None = None,
+    candidate_count: int = 0,
 ) -> str:
     # The very set `gene_facts` keys `genes/index.json` on, not a recomputation
     # of it. Deliberately not `len(validity)`, which counts every gene either
@@ -384,6 +385,16 @@ def _render(
     </div>
   </div>"""
 
+    # Below the hero, never in it: the hero's figures count what an authority
+    # has admitted, and a candidate is what none has.
+    candidates_line = (
+        f"  <p>Listed apart from these: {_plural(candidate_count, 'candidate gene')} that a study "
+        "suggests and no expert panel has established. "
+        '<a href="candidates/index.html">See the candidate genes</a>.</p>\n'
+        if candidate_count
+        else ""
+    )
+
     body = f"""  <h1>CHD Atlas</h1>
   <p class="tagline">Curated evidence linking genes, variants and proteins to congenital
     heart disease.</p>
@@ -406,7 +417,7 @@ def _render(
       <a href="methods.html#rare-variants">How to read these figures</a>.</p>
     <p><a class="cta" href="genes/index.html">Browse the genes</a></p>
   </div>
-
+{candidates_line}
   <h2>What's published</h2>
   <dl class="stats">{stats}</dl>
   <div style="display: none;">
@@ -466,6 +477,7 @@ def build_landing(
     burden_counts: Mapping[str, int] | None = None,
     publications: Mapping[str, Publication] | None = None,
     identities: Mapping[str, GeneIdentity] | None = None,
+    candidate_count: int = 0,
 ) -> None:
     """Emit `index.html`.
 
@@ -523,5 +535,6 @@ def build_landing(
             burden_counts=burden_counts,
             publications=publications,
             identities=identities,
+            candidate_count=candidate_count,
         ),
     )
