@@ -351,9 +351,7 @@ def test_the_doc_says_what_a_candidate_file_is_and_shows_a_real_one(site: Path) 
         row["gene"] for row in json.loads((site / "genes/index.json").read_text())["genes"]
     }
     registry = sum(1 for _ in (REPO / "mirrors" / "genes.tsv").open()) - 1
-    assert (
-        f"would offer {registry - len(published) - len(rows)} results whose `path` names a bundle"
-    ) in doc
+    assert (f"would offer {registry - len(published)} results whose `path` names a bundle") in doc
 
 
 def test_the_contested_example_is_labelled_with_the_payload_it_comes_from(site: Path) -> None:

@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from ruamel.yaml import YAML
 
 from chd_atlas.candidates import candidate_genes
 from chd_atlas.genes import GeneRegistry
@@ -33,6 +35,30 @@ def _entry(gene: str = "HGNC:8632", symbol: str = "PBX1", **changes: Any) -> dic
 def test_one_study_nominates_today() -> None:
     """Owner, 2026-12-28: "from now only my study suggest candidates"."""
     assert frozenset({"PMID:42230622"}) == NOMINATING_STUDIES
+
+
+def test_each_nomination_states_both_of_the_studys_corrections_and_what_they_show() -> None:
+    """Table 1 of PMID:42230622 corrects twice. The first version quoted the FDR alone, the
+    kinder of the two, and did not say that QRICH1 misses both thresholds."""
+    path = Path(__file__).parents[2] / "curation" / "candidate_genes.yaml"
+    entries = CandidateFile.model_validate(YAML(typ="safe").load(path.read_text())).candidates
+    assert len(entries) == 4
+    for entry in entries:
+        found = re.search(
+            r"FDR-adjusted P = (\S+), Bonferroni-adjusted P = (\S+), over 32,702 tests",
+            entry.reason,
+        )
+        assert found is not None, entry.symbol
+        fdr, bonferroni = (float(value) < 0.05 for value in found.groups())
+        assert fdr or not bonferroni
+        verdict = {
+            (True, True): "It passes the study's genome-wide threshold (Bonferroni, 5%).",
+            (True, False): "It passes the study's 5% FDR threshold, not its genome-wide one "
+            "(Bonferroni, 5%).",
+            (False, False): "It passes neither the study's 5% FDR threshold nor its genome-wide "
+            "one (Bonferroni, 5%).",
+        }[fdr, bonferroni]
+        assert verdict in entry.reason, entry.symbol
 
 
 @pytest.mark.parametrize(

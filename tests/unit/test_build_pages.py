@@ -12484,7 +12484,7 @@ def test_the_register_introduction_reads_as_approved(tmp_path: Path) -> None:
     assert intro == (
         "<p>The open questions on this gene's approved literature findings, each with its "
         "reason. A question stays open until what the last column names settles it; the "
-        "gene page marks each one.</p>"
+        "gene's page marks each one.</p>"
     ).replace("'", "&#x27;")
 
 

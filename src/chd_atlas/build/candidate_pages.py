@@ -23,6 +23,7 @@ from chd_atlas.build.pages import (
     _OWN_LAB_MARK,
     _VALIDITY_HEADERS,
     _burden_section,
+    _card_synthesis,
     _expression_section,
     _identity_block,
     _listed_records,
@@ -47,12 +48,28 @@ from chd_atlas.models.phases import CardiacPhaseFile
 from chd_atlas.vocab import CONTESTED, Classification, ValiditySource
 
 _NO_INDEPENDENT_FINDING: Final = "<p>No approved finding from a study without an atlas author.</p>"
+_SOURCE_NAMES: Final = {
+    ValiditySource.CLINGEN.value: "ClinGen",
+    ValiditySource.GENCC.value: "GenCC",
+}
+_NOT_MIRRORED: Final = (
+    "<p>The rare-variant results below are this study&#x27;s before correction for multiple "
+    "testing: the atlas does not mirror its corrected values.</p>"
+)
+# A `div`: right after a heading the stylesheet mutes any `p` (`.layout h2 + p`), whatever
+# its class. The same goes for an objection in `_assessments`.
+_OTHER_DISEASES: Final = (
+    '<div class="notice-inline">These classifications are for diseases outside this atlas&#x27;s '
+    "scope, and each is for the disease it names. Such a disease can include a heart defect, but "
+    "its classification does not establish the gene for congenital heart disease.</div>"
+)
 _INDEX_HEADERS: Final = (
     "gene",
     "suggested by",
     "approved findings",
     "of those, from studies without an atlas author",
     "rare-variant results",
+    "assessed for congenital heart disease",
     "assessed for other diseases",
 )
 
@@ -68,13 +85,23 @@ def _nominated_by(candidate: Candidate, publications: Mapping[str, Publication])
     return f"{_paper_link(str(candidate.entry.nominated_by), publications).html}{mark}"
 
 
-def _nomination(candidate: Candidate, publications: Mapping[str, Publication]) -> str:
+def _nomination(
+    candidate: Candidate, publications: Mapping[str, Publication], burden: Sequence[BurdenRow]
+) -> str:
+    """Who suggested the gene, when and why.
+
+    The reason quotes the study's corrected values, so where the rows mirrored from that
+    study carry none, a sentence says the results further down are the uncorrected ones.
+    """
     entry = candidate.entry
+    own = [row for row in burden if row.study == str(entry.nominated_by)]
+    uncorrected = bool(own) and all(row.pvalue_adjusted is None for row in own)
     return (
         '<h2 id="nomination">Nomination</h2>'
         f"<p>Suggested by {_nominated_by(candidate, publications)}. "
         f"Listed here on {entry.nominated_on.isoformat()}.</p>"
         f"<p>{html.escape(entry.reason)}</p>"
+        + (_NOT_MIRRORED if uncorrected else "")
         + ("" if candidate.independent_findings else _NO_INDEPENDENT_FINDING)
     )
 
@@ -94,9 +121,10 @@ def _assessments(candidate: Candidate) -> str:
     """
     symbol = html.escape(candidate.symbol)
     objections = "".join(
-        f"<p><strong>ClinGen&#x27;s {html.escape(record.gcep or 'expert panel')} classifies "
+        '<div class="notice-inline"><strong>'
+        f"ClinGen&#x27;s {html.escape(record.gcep or 'expert panel')} classifies "
         f"{symbol} as {html.escape(record.classification_term)} for "
-        f"{html.escape(record.disease_label)}.</strong></p>"
+        f"{html.escape(record.disease_label)}.</strong></div>"
         for record in candidate.validity.records
         if record.source is ValiditySource.CLINGEN
         and (
@@ -111,8 +139,7 @@ def _assessments(candidate: Candidate) -> str:
         "for a disease in this atlas&#x27;s scope.</p>"
     )
     other = (
-        "<p>These classifications are for other diseases, not for congenital heart disease.</p>"
-        + _table(candidate.other_validity, candidate.symbol, "other-validity-table")
+        _OTHER_DISEASES + _table(candidate.other_validity, candidate.symbol, "other-validity-table")
         if candidate.other_validity.records
         else "<p>No ClinGen panel or Gene Curation Coalition submitter has assessed "
         f"{symbol} for any other disease.</p>"
@@ -151,6 +178,7 @@ def build_candidate_pages(
     for candidate in described:
         gene = candidate.gene
         register = "../" + register_page_path(HgncId(gene))
+        record = literature.get(gene, EMPTY_GENE_LITERATURE)
         body = (
             f'<div class="layout"><aside class="rail"><h1>{html.escape(candidate.symbol)}</h1>'
             + _identity_block(gene, identities.get(gene, EMPTY_IDENTITY))
@@ -159,13 +187,14 @@ def build_candidate_pages(
             + f'<a href="../{html.escape(candidate_bundle_path(HgncId(gene)))}">'
             + "this gene as JSON</a></p></aside>"
             + f"<div>{_notice(NOTICE)}"
-            + _nomination(candidate, publications)
+            + _nomination(candidate, publications, burden.get(gene, ()))
             + _assessments(candidate)
             + _literature_section(
-                literature.get(gene, EMPTY_GENE_LITERATURE),
+                record,
                 publications,
                 phenotype_labels,
                 register,
+                lead=_card_synthesis(record["synthesis"], record["findings"], publications, ()),
             )
             + _burden_section(
                 burden.get(gene, ()),
@@ -208,6 +237,10 @@ def _build_index(
                 str(c.findings),
                 str(c.independent_findings),
                 str(c.burden_rows),
+                "; ".join(
+                    f"{_SOURCE_NAMES[source]}: {term}" for source, term in c.scope_assessments
+                )
+                or "none",
                 "; ".join(c.other_diseases) or "none",
             )
         )

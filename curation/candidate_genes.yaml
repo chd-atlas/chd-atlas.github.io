@@ -7,7 +7,8 @@
 # this atlas, which every candidate's page says.
 #
 # `reason` transcribes what the study reports for the gene. It is not an argument
-# for the gene, and no person is named here.
+# for the gene, and no person is named here. Where the study corrects for multiple
+# testing, state every correction and which of its thresholds the gene passes.
 #
 # To add one: add its record, then run `chd-atlas ingest --all`, which writes the
 # gene's rows to the mirrors. When ClinGen or GenCC comes to support the gene for
@@ -19,8 +20,10 @@ candidates:
     nominated_by: PMID:42230622
     reason: >-
       Table 1: constrained missense variants in 6 syndromic and 3 non-syndromic
-      cases and in 6 controls; syndromic cases against controls, P = 7.73E-07,
-      FDR-adjusted P = 4.06E-03. Known CHD gene: no.
+      cases and in 6 controls; syndromic cases against controls, P = 7.73E-07;
+      FDR-adjusted P = 4.06E-03, Bonferroni-adjusted P = 2.53E-02, over 32,702
+      tests. It passes the study's genome-wide threshold (Bonferroni, 5%). Known
+      CHD: no, which there means not reported as genome-wide significant before.
     nominated_on: 2026-12-28
   - gene: HGNC:10854
     symbol: SHOX2
@@ -28,7 +31,10 @@ candidates:
     reason: >-
       Table 1: constrained missense variants in 1 syndromic and 10 non-syndromic
       cases and in 21 controls; non-syndromic cases against controls,
-      P = 1.81E-06, FDR-adjusted P = 1.98E-02. Known CHD gene: no.
+      P = 1.81E-06; FDR-adjusted P = 1.98E-02, Bonferroni-adjusted P = 5.93E-02,
+      over 32,702 tests. It passes the study's 5% FDR threshold, not its
+      genome-wide one (Bonferroni, 5%). Known CHD: no, which there means not
+      reported as genome-wide significant before.
     nominated_on: 2026-12-28
   - gene: HGNC:4532
     symbol: HCAR1
@@ -36,7 +42,10 @@ candidates:
     reason: >-
       Table 1: constrained missense variants in 2 syndromic and 9 non-syndromic
       cases and in 18 controls; non-syndromic cases against controls,
-      P = 4.40E-06, FDR-adjusted P = 3.60E-02. Known CHD gene: no.
+      P = 4.40E-06; FDR-adjusted P = 3.60E-02, Bonferroni-adjusted P = 1.44E-01,
+      over 32,702 tests. It passes the study's 5% FDR threshold, not its
+      genome-wide one (Bonferroni, 5%). Known CHD: no, which there means not
+      reported as genome-wide significant before.
     nominated_on: 2026-12-28
   - gene: HGNC:24713
     symbol: QRICH1
@@ -44,5 +53,8 @@ candidates:
     reason: >-
       Table 1: high-confidence loss-of-function variants in 3 syndromic cases, no
       non-syndromic case and no control; syndromic cases against controls,
-      P = 3.15E-05, FDR-adjusted P = 6.44E-02. Known CHD gene: no.
+      P = 3.15E-05; FDR-adjusted P = 6.44E-02, Bonferroni-adjusted P = 1.00E+00,
+      over 32,702 tests. It passes neither the study's 5% FDR threshold nor its
+      genome-wide one (Bonferroni, 5%). Known CHD: no, which there means not
+      reported as genome-wide significant before.
     nominated_on: 2026-12-28

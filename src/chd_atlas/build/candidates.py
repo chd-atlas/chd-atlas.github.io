@@ -29,9 +29,12 @@ from chd_atlas.identifiers import HgncId
 from chd_atlas.models.candidates import CandidateEntry
 from chd_atlas.models.literature import Publication
 
+# Also printed on the candidate's register page, which collects no evidence.
+NOT_ESTABLISHED: Final = (
+    "Candidate gene. No expert panel has established this gene for congenital heart disease."
+)
 NOTICE: Final = (
-    "Candidate gene. No expert panel has established this gene for congenital heart disease. "
-    "This page collects evidence for and against; it is not a classification."
+    f"{NOT_ESTABLISHED} This page collects evidence for and against; it is not a classification."
 )
 # The same statement over the list, on its page and in its JSON.
 INDEX_NOTICE: Final = (
@@ -55,6 +58,15 @@ class Candidate:
     # Of `findings`, those from a study with no atlas author.
     independent_findings: int
     burden_rows: int
+
+    @property
+    def scope_assessments(self) -> list[tuple[str, str]]:
+        """(source, classification term) of each in-scope record, once each.
+
+        On the list as well as the page: a panel that disputed the gene is the
+        strongest thing to say against it, and a reader may stop at the list.
+        """
+        return sorted({(r.source.value, r.classification_term) for r in self.validity.records})
 
     @property
     def other_diseases(self) -> list[str]:
@@ -151,6 +163,10 @@ def build_candidates(
                 "finding_count": candidate.findings,
                 "finding_count_without_atlas_author": candidate.independent_findings,
                 "burden_row_count": candidate.burden_rows,
+                "scope_assessments": [
+                    {"source": source, "classification_term": term}
+                    for source, term in candidate.scope_assessments
+                ],
                 "other_diseases": list(candidate.other_diseases),
                 "bundle": bundle,
             }

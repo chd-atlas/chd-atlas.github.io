@@ -2212,6 +2212,7 @@ The example is PBX1's row; the file holds one per candidate, in symbol order.
       "finding_count": 0,
       "finding_count_without_atlas_author": 0,
       "burden_row_count": 7,
+      "scope_assessments": [],
       "other_diseases": [
         "congenital anomalies of kidney and urinary tract syndrome with or without hearing loss, abnormal ears, or developmental delay"
       ],
@@ -2234,9 +2235,17 @@ Today four genes are listed: HCAR1, PBX1, QRICH1 and SHOX2.
   atlas author. Both count findings that support the gene and findings that do
   not. Neither they, nor `burden_row_count`, nor the order of the rows ranks a
   candidate.
+- `scope_assessments` holds what ClinGen or a GenCC submitter has said about the gene
+  for a disease in this atlas's scope: a `source` (`clingen` or `gencc`) and a
+  `classification_term`, each pair once. It is empty when none has assessed it. A
+  ClinGen term here never supports the gene (`Disputed`, `Refuted`, `No Known
+  Disease Relationship`), because `Limited` or better would have admitted it. A GenCC
+  term can be any grade, because one submitter alone does not admit a gene. Show it
+  wherever the list is shown.
 - `other_diseases` names the diseases outside this atlas's scope that ClinGen or a
-  GenCC submitter has assessed the gene for, whatever the classification was. None
-  is congenital heart disease.
+  GenCC submitter has assessed the gene for, whatever the classification was. Such a
+  disease can include a heart defect; its classification still does not establish the
+  gene for congenital heart disease.
 - A candidate leaves this file, and enters `genes/`, when ClinGen or GenCC
   supports it under the same rule as every other gene. No finding recorded here
   can move it. **So a candidate's path is not permanent:** look the gene up here
@@ -2261,7 +2270,7 @@ every top-level key; the arrays and objects marked `…` are abridged.
     "by_atlas_author": true,
     "nominated_by": "PMID:42230622",
     "nominated_on": "2026-12-28",
-    "reason": "Table 1: constrained missense variants in 6 syndromic and 3 non-syndromic cases and in 6 controls; syndromic cases against controls, P = 7.73E-07, FDR-adjusted P = 4.06E-03. Known CHD gene: no."
+    "reason": "Table 1: constrained missense variants in 6 syndromic and 3 non-syndromic cases and in 6 controls; syndromic cases against controls, P = 7.73E-07; FDR-adjusted P = 4.06E-03, Bonferroni-adjusted P = 2.53E-02, over 32,702 tests. It passes the study's genome-wide threshold (Bonferroni, 5%). Known CHD: no, which there means not reported as genome-wide significant before."
   },
   "identity": {
     "ensembl_gene": "ENSG00000185630",
@@ -2311,11 +2320,18 @@ every top-level key; the arrays and objects marked `…` are abridged.
   which a gene's bundle does not carry. A `definitive` here is about the disease on
   the record. PBX1's is for a kidney and urinary tract syndrome; never show it
   without the disease.
+- `nomination.reason` quotes the study, including its corrected P values. The rows in
+  `burden` from the same study carry `pvalue_adjusted: null`: the supplementary table
+  this atlas mirrors has no corrected value.
 - `literature`, `burden`, `burden_combined`, `independent_datasets`,
   `expression_profile` and `cell_type_expression` are the objects a gene's bundle
-  carries, built by the same code, and are documented there.
+  carries, built by the same code, and are documented there. `cell_type_expression`
+  is empty for all four candidates because the slice of `hoc` predates them, not
+  because the source has no value.
 - There is no `headline_confidence`, no `lesion_groups` and no `assertions`: those
-  state a conclusion about a gene, and there is none to state.
+  state a conclusion about a gene, and there is none to state. `omics`, `variants`,
+  `functional` and `publications` are absent too: a candidate has no curated record of
+  those kinds here, and its papers are in `publications.json`.
 
 `candidates/<slug>.html` is the same content as a page.
 
@@ -3072,7 +3088,7 @@ fraction of a frame.
   that, the index would hold one record while the site published 120 bundles, so
   a visitor typing GATA4 would get nothing while `genes/HGNC_4173.json` was
   being served. Deliberately not the 191-gene mirror registry either, which
-  would offer 67 results whose `path` names a bundle no builder wrote. A gene that
+  would offer 71 results whose `path` names a bundle no builder wrote. A gene that
   is neither published nor a candidate is not searchable because it has no page to open.
 - **A candidate gene has a record of its own kind**, `candidate_gene` (since `2.26`),
   whose `path` is its [candidate bundle](#candidatesslugjson). Label it as a candidate:

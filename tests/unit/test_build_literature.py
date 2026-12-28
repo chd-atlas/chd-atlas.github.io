@@ -1,6 +1,7 @@
 # tests/unit/test_build_literature.py
 import json
 from collections.abc import Collection
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -10,6 +11,7 @@ from chd_atlas.build.emit import Emitter
 from chd_atlas.build.literature import build_literature, build_sources, withheld_publications
 from chd_atlas.corpus import Corpus
 from chd_atlas.models.assertion import Evidence, LesionAssertion, SupplementaryLocator
+from chd_atlas.models.candidates import CandidateEntry
 from chd_atlas.models.dataset import Dataset
 from chd_atlas.models.functional import FunctionalEvidence
 from chd_atlas.models.gene_literature import GeneLiteratureFile
@@ -501,6 +503,26 @@ def test_a_publication_only_an_unapproved_finding_cites_is_withheld(tmp_path: Pa
     )
 
     assert _published(tmp_path, corpus) == ["PMID:2", "PMID:3"]
+
+
+def test_the_study_that_nominates_a_candidate_is_published(tmp_path: Path) -> None:
+    """The candidate's page and JSON name it, so its record must resolve."""
+    study = "PMID:42230622"
+    nomination = CandidateEntry(
+        gene="HGNC:8632",
+        symbol="PBX1",
+        nominated_by=study,
+        reason="Table 1.",
+        nominated_on=date(2026, 12, 28),
+    )
+    corpus = _corpus(
+        publications=(_publication(study),),
+        featured=(),
+        literature=_literature(_finding(study, approved=False, number=1)),
+    )
+
+    assert _published(tmp_path / "without", corpus) == []
+    assert _published(tmp_path / "with", replace(corpus, candidates=(nomination,))) == [study]
 
 
 def test_an_approved_finding_among_unapproved_ones_publishes_the_publication(

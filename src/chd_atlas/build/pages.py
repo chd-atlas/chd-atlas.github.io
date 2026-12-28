@@ -74,6 +74,7 @@ from typing import Any, Final, NamedTuple
 from urllib.parse import quote
 
 from chd_atlas.build.burden import BurdenRow, CombinedRow, Overlap, _sort_key, shared_cohorts
+from chd_atlas.build.candidates import NOT_ESTABLISHED
 from chd_atlas.build.cell_type_chart import cell_type_block
 from chd_atlas.build.cell_types import EMPTY_CELL_TYPE_EXPRESSION, CellTypeExpression
 from chd_atlas.build.charts import (
@@ -7308,6 +7309,8 @@ def _literature_section(
     publications: Mapping[str, Publication],
     labels: Mapping[str, str],
     register: str,
+    *,
+    lead: str = "",
 ) -> str:
     """The gene's curated literature, in this order: the summary line, the timeline of
     approved papers and their folded list (or `No approved findings yet.` and no axis),
@@ -7330,6 +7333,9 @@ def _literature_section(
 
     `publications` supplies each paper's year; `_paper_groups` raises on an
     unregistered paper, because validation refuses one (LIT011).
+
+    `lead` is markup placed right after the summary line. A candidate page passes its
+    approved "In short" here, having no card to carry it; a gene page passes nothing.
     """
     searches = literature["searches"]
     if not searches:
@@ -7359,6 +7365,7 @@ def _literature_section(
         body = "<p>No approved findings yet.</p>"
     return (
         f'<h2>Literature</h2><p class="method">{line}.</p>'
+        + lead
         + body
         + _literature_exclusions(triage["excluded"])
         + _literature_searches(searches)
@@ -7588,7 +7595,7 @@ _REGISTER_STYLE: Final = """
 _REGISTER_INTRO: Final = (
     "The open questions on this gene's approved literature findings, each with "
     "its reason. A question stays open until what the last column names settles "
-    "it; the gene page marks each one."
+    "it; the gene's page marks each one."
 )
 
 
@@ -7659,7 +7666,13 @@ def build_register_pages(
         body = (
             f"<h1>{html.escape(symbol)} register</h1>"
             f'<p><a href="{slug_page}">{html.escape(symbol)} {kind} page</a></p>'
-            f"<p>{html.escape(_REGISTER_INTRO)}</p>"
+            + (
+                f'<p class="notice-inline" role="note"><strong>{html.escape(NOT_ESTABLISHED)}'
+                "</strong></p>"
+                if gene in candidates
+                else ""
+            )
+            + f"<p>{html.escape(_REGISTER_INTRO)}</p>"
             f'<h2 id="questions">Open questions ({len(questions)})</h2>'
             '<div class="scroll">'
             f"{data_table(_REGISTER_HEADERS, rows, 'register-table', labelled=True)}</div>"

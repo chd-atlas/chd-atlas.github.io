@@ -204,10 +204,11 @@ def _published_synthesis(
 def gene_literature(corpus: Corpus) -> dict[str, GeneLiterature]:
     """Every gene's literature record, keyed by HGNC id, published or not.
 
-    Restricting to the published genes is the callers' job (``build_genes``
-    looks a gene up, ``literature_census`` and ``build_register_pages`` take
-    ``published``): a file for an unpublished gene reaches no bundle and no
-    register page, and validation warns (LIT013).
+    Restricting to the genes with a page is the callers' job (``build_genes`` and
+    ``build_candidates`` look a gene up, ``literature_census`` and
+    ``build_register_pages`` take ``published``, the latter ``candidates`` too): a
+    file for a gene that is neither published nor a candidate reaches no bundle and
+    no register page, and validation warns (LIT013).
 
     Raises ``ValueError`` on a repeated gene or a finding whose publication is
     not registered. Both are refused by validation first (LIT009, LIT011); the

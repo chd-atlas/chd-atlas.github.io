@@ -5,8 +5,10 @@
 with six, each there for one reason:
 
 - PBX1: an approved finding by an atlas author and one by others, one of them an
-  open question, and an unapproved third whose paper nothing else cites.
-- SHOX2: an approved finding by an atlas author only.
+  open question, an approved synthesis, and an unapproved third finding whose paper
+  nothing else cites.
+- SHOX2: an approved finding by an atlas author only, and a ClinGen record that found
+  no relationship with a disease in scope.
 - HCAR1: an unapproved finding only.
 - QRICH1: no literature file, and a ClinGen dispute for a disease in scope.
 - TBX1: published in `before`; its rows are cut from both validity mirrors, so it
@@ -27,8 +29,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from ruamel.yaml import YAML
 
+from chd_atlas.build.pages import _MATRIX_LEAD_NOTE
 from chd_atlas.build.runner import build_site
+from chd_atlas.models.gene_literature import GeneLiteratureFile, synthesis_digest
 from tests.unit._stamp import stamped_yaml
 
 REPO = Path(__file__).parents[2]
@@ -42,6 +47,10 @@ DISPUTE = (
     "2025-03-25T16:00:00.000Z\tCongenital Heart Disease Gene Curation Expert Panel\t"
     "https://search.clinicalgenome.org/kb/gene-validity/test\n"
 )
+NONE_FOUND = DISPUTE.replace(f"{QRICH1}\tQRICH1", f"{SHOX2}\tSHOX2").replace(
+    "Disputed", "No Known Disease Relationship"
+)
+IN_SHORT = "PBX1 variants were found in <septal> defects."
 
 
 def _finding(number: int, paper: str, *, approved: bool, extra: str = "") -> str:
@@ -77,6 +86,21 @@ def _literature(repo: Path, symbol: str, gene: str, papers: list[str], findings:
     folder = repo / "curation" / "literature"
     folder.mkdir(exist_ok=True)
     (folder / f"{symbol}.yaml").write_text(stamped_yaml(text))
+
+
+def _synthesis(path: Path, cites: str) -> None:
+    """Add an approved one-sentence "In short", its digest taken from the file as it parses."""
+    draft = (
+        f"synthesis:\n  sentences:\n    - text: {IN_SHORT}\n      cites: [{cites}]\n"
+        "  drafted_by: agent:gene-synthesis/test\n"
+    )
+    text = path.read_text() + draft
+    file = GeneLiteratureFile.model_validate(YAML(typ="safe").load(text))
+    assert file.synthesis is not None
+    digest = synthesis_digest(file.synthesis, file.findings, [])
+    path.write_text(
+        f"{text}  approved_by: B. Person\n  approved_on: 2026-11-12\n  approved_digest: {digest}\n"
+    )
 
 
 def _nominations(*genes: tuple[str, str]) -> str:
@@ -147,7 +171,9 @@ def after(tmp_path_factory: pytest.TempPathFactory) -> Site:
     clingen = repo / "mirrors" / "clingen_gene_validity.tsv"
     header, *rows = clingen.read_text(encoding="utf-8").splitlines(keepends=True)
     # The mirror's own order, which SORT001 holds it to: gene, disease, inheritance, panel.
-    rows = sorted([*rows, DISPUTE], key=lambda r: [r.split("\t")[i] for i in (0, 2, 4, 8)])
+    rows = sorted(
+        [*rows, DISPUTE, NONE_FOUND], key=lambda r: [r.split("\t")[i] for i in (0, 2, 4, 8)]
+    )
     clingen.write_text("".join([header, *rows]), encoding="utf-8")
     with (repo / "curation" / "publications.yaml").open("a", encoding="utf-8") as handle:
         handle.write(
@@ -165,6 +191,7 @@ def after(tmp_path_factory: pytest.TempPathFactory) -> Site:
         + _finding(2, OTHER, approved=True, extra=question)
         + _finding(3, WITHHELD, approved=False),
     )
+    _synthesis(repo / "curation" / "literature" / "PBX1.yaml", "CHDA:LIT:0000002")
     _literature(repo, "SHOX2", SHOX2, [OWN], _finding(4, OWN, approved=True))
     _literature(repo, "HCAR1", HCAR1, [WITHHELD], _finding(5, WITHHELD, approved=False))
     build_site(repo, root / "out")
@@ -275,6 +302,15 @@ def test_the_index_lists_the_candidates_by_symbol_and_counts_what_they_hold(afte
         bundle = after.json(row["bundle"])
         assert row["burden_row_count"] == len(bundle["burden"])
         assert row["gene"] == bundle["gene"]
+    # What an authority said about congenital heart disease is on the list too: a reader
+    # who opens no page must not miss that a panel disputed the gene.
+    assert {symbol: row["scope_assessments"] for symbol, row in rows.items()} == {
+        "HCAR1": [],
+        "PBX1": [],
+        "QRICH1": [{"source": "clingen", "classification_term": "Disputed"}],
+        "SHOX2": [{"source": "clingen", "classification_term": "No Known Disease Relationship"}],
+        "TBX1": [],
+    }
     assert rows["PBX1"]["other_diseases"] == sorted(
         {r["disease_label"] for r in after.candidate(PBX1)["other_validity"]["records"]}
     )
@@ -400,6 +436,23 @@ def test_a_clingen_dispute_is_stated_above_the_evidence(after: Site) -> None:
     assert "No ClinGen panel or Gene Curation Coalition submitter has assessed PBX1" in _text(
         after.page(PBX1)
     )
+    none_found = (
+        "ClinGen's Congenital Heart Disease Gene Curation Expert Panel classifies SHOX2 as "
+        "No Known Disease Relationship for congenital heart disease."
+    )
+    assert _text(after.page(SHOX2)).count(none_found) == 1
+    # The stylesheet makes a small grey aside of any paragraph right after a heading,
+    # whatever its class, so neither sentence may be one.
+    for gene in (QRICH1, SHOX2):
+        page = after.page(gene)
+        assert ".layout h2 + p {" in page
+        around = _Around("ClinGen's Congenital Heart Disease")
+        around.feed(page)
+        assert around.found and "notice-inline" in around.found, gene
+        assert (
+            re.search(r"</h2>\s*<p[^>]*>\s*(<strong>)?(ClinGen&#x27;s|These class)", page) is None
+        )
+        assert "These classifications are for" in page
 
 
 def test_a_grade_for_another_disease_is_introduced_as_one(after: Site) -> None:
@@ -407,7 +460,13 @@ def test_a_grade_for_another_disease_is_introduced_as_one(after: Site) -> None:
     page = after.page(PBX1)
     section = page[page.index('id="other-diseases"') : page.index("<h2>Literature")]
     assert "Definitive" in section
-    assert "for other diseases, not for congenital heart disease" in _text(section)
+    # Not "these are not about congenital heart disease": a syndrome outside the scope can
+    # include a heart defect.
+    assert (
+        "These classifications are for diseases outside this atlas's scope, and each is for the "
+        "disease it names. Such a disease can include a heart defect, but its classification "
+        "does not establish the gene for congenital heart disease."
+    ) in _text(section)
     assert "Definitive" not in page[: page.index('id="other-diseases"')]
 
 
@@ -428,13 +487,61 @@ def test_the_list_is_in_symbol_order_and_says_the_order_means_nothing(after: Sit
     row = _text(page[page.index(">PBX1<") : page.index(">QRICH1<")])
     # Two findings, one of them independent, and seven burden rows: six of the
     # nominating study and one of PMID:34324492.
-    assert "Audain E et al. 2026 · study by an atlas author 2 1 7 " in row
+    assert "Audain E et al. 2026 · study by an atlas author 2 1 7 none congenital" in row
+    row = _text(page[page.index(">QRICH1<") : page.index(">SHOX2<")])
+    assert " ClinGen: Disputed " in row
+
+
+def test_an_approved_synthesis_reaches_the_candidate_page(after: Site) -> None:
+    """The gene page prints it in its card. A candidate has no card, and the first version
+    published the text in the JSON alone."""
+    page = after.page(PBX1)
+    assert after.candidate(PBX1)["literature"]["synthesis"]["approved_by"] == "B. Person"
+    literature = _text(page[page.index("<h2>Literature") : page.index('id="rare-variants"')])
+    assert literature.count("In short. PBX1 variants were found in <septal> defects (") == 1
+    assert "approved by B. Person on 2026-11-12" in literature
+    assert "In short." not in _text(after.page(SHOX2))
+
+
+def _section(page: str, start: str, end: str) -> str:
+    """A section's markup, without the wrappers that close after the page's last one."""
+    return re.sub(r"(\s*</div>)*\s*$", "", page[page.index(start) : page.index(end)])
+
+
+def test_a_candidate_page_draws_the_evidence_a_gene_page_draws(before: Site, after: Site) -> None:
+    """TBX1 has rows in every layer, on its gene page and then on its candidate page: a layer
+    the build forgot to pass to the candidate page would read as "no data" there."""
+    gene, candidate = before.html("genes/HGNC_11592.html"), after.page(TBX1)
+    expression = "<h2>Developmental expression"
+    assert "cell type" in _text(gene[gene.index(expression) :])
+    assert _section(candidate, expression, "</main>") == _section(gene, expression, "</main>")
+    burden = '<h2 id="rare-variants">'
+    assert _MATRIX_LEAD_NOTE in gene
+    assert _section(candidate, burden, expression) == _section(
+        gene.replace(_MATRIX_LEAD_NOTE, ""), burden, expression
+    )
+
+
+def test_a_page_says_when_the_nominating_studys_correction_is_not_mirrored(after: Site) -> None:
+    """The nomination quotes corrected values, and the results below it are uncorrected."""
+    said = (
+        "The rare-variant results below are this study's before correction for multiple testing: "
+        "the atlas does not mirror its corrected values."
+    )
+    for gene in CANDIDATES:
+        rows = [r for r in after.candidate(gene)["burden"] if r["study"] == OWN]
+        assert rows and all(r["pvalue_adjusted"] is None for r in rows)
+        assert _text(after.page(gene)).count(said) == 1, gene
 
 
 def test_a_candidates_register_links_back_to_its_candidate_page(after: Site) -> None:
     """PBX1's open question gets a register; a link to a gene page would be dead."""
     register = after.html("register/HGNC_8632.html")
     assert 'href="../candidates/HGNC_8632.html"' in register
+    assert "No expert panel has established this gene for congenital heart disease." in _text(
+        register
+    )
+    assert "the gene's page marks each one" in _text(register)
     assert "genes/HGNC_8632.html" not in register
 
 
