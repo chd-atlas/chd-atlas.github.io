@@ -881,7 +881,7 @@ def _prf009_issues(
     Checked against `published_genes`, never `known_genes`: the two are
     different sets and this function must not conflate them. A merely
     registered gene missing from one cell is unremarkable -- 67 of the
-    186-gene registry are not published at all (2026-11-14) -- while a
+    187-gene registry are not published at all (2026-12-28) -- while a
     *published* one is a
     gap on a page a reader can already reach.
 

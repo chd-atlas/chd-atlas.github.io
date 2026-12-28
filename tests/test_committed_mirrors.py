@@ -96,8 +96,9 @@ def test_each_audain_2026_odds_ratio_matches_its_own_stratum() -> None:
         expected = (a / (n - a)) / (c / (m - c))
         assert abs(expected - row["effect"]) <= max(0.02, 0.02 * expected), row
         checked += 1
-    # 1,041 until PLAGL1 entered the registry (2026-11-14) with three checkable rows.
-    assert checked == 1044
+    # 1,041 until PLAGL1 entered the registry (2026-11-14) with three checkable rows,
+    # 1,044 until KAT6B did (2026-12-28) with nine.
+    assert checked == 1053
 
 
 def test_no_audain_2026_row_has_no_carrier_on_either_side() -> None:

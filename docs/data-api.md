@@ -37,8 +37,8 @@ Plain `.json` files are gzipped in transit by Pages and need no such handling.
 
 **A contested gene must never be displayed as settled.** See the note at the end
 of this document; it is the one consumer obligation this API imposes, and
-`atlas_curation` extends it to the genes this atlas has not yet curated — 117 of
-the 119 published today.
+`atlas_curation` extends it to the genes this atlas has not yet curated — 118 of
+the 120 published today.
 
 ---
 
@@ -49,11 +49,11 @@ What the build produced, and a checksum for every file in it.
 ```json
 {
   "counts": {
-    "assertions": 2, "burden_combined": 108, "burden_rows": 1219,
+    "assertions": 2, "burden_combined": 111, "burden_rows": 1234,
     "burden_surviving_genes": 32, "cell_type_datasets": 1, "cell_type_genes": 118,
     "cohort_families": 2, "cohorts": 20, "datasets": 2, "featured": 1, "functional": 0,
-    "genes": 119, "literature_findings": 102, "literature_genes": 3, "phenotypes": 8, "profile_datasets": 1, "profile_genes": 119,
-    "publications": 93, "scope_terms": 104
+    "genes": 120, "literature_findings": 102, "literature_genes": 3, "phenotypes": 8, "profile_datasets": 1, "profile_genes": 120,
+    "publications": 93, "scope_terms": 105
   },
   "files": {
     "genes/index.json": "sha256:<64 hex>",
@@ -89,7 +89,7 @@ wrong by the next one.
   — every sample collection and every in-scope disease term, not the subset the
   published genes happen to cite. A gene the atlas has not curated contributes
   to none of them, except that the papers of its approved literature findings
-  count toward `publications`, and it still gets a bundle — 117 of the 119 genes published today
+  count toward `publications`, and it still gets a bundle — 118 of the 120 genes published today
   are in exactly that position, published on an external authority's
   classification rather than on curation done here. Read `atlas_curation` on the
   browse row to tell the two apart.
@@ -105,7 +105,7 @@ wrong by the next one.
   - `burden_rows` is the number of rare-variant statistics reaching a bundle, which is
     exactly the sum of every browse row's `burden_row_count`. It counts what a
     consumer can fetch, **not** what `mirrors/burden.tsv` holds: that file is
-    deliberately wider than the publication gate, and today 66 of its 185 genes
+    deliberately wider than the publication gate, and today 66 of its 186 genes
     publish no page.
   - `cohort_families` is the number of independent cohort families, the length
     of any bundle's `independent_datasets.families` array — the same for every
@@ -328,7 +328,7 @@ wrong by the next one.
 ## The site root: `index.html`
 
 The page a person opens directly rather than fetches as JSON, and the entry
-point to the other 124. It carries the same development-status and
+point to the other 125. It carries the same development-status and
 research-use statement `status` above is the machine-readable half of, as every
 page does, and is a doorway rather than the census (since 2026-10-27): it says
 what the atlas is, states the figures a first-time reader needs, and sends
@@ -364,7 +364,7 @@ request, no build timestamp, byte-identical between two builds of one commit
 like everything else here.
 
 **Every page is checksummed in `manifest.json` exactly like a payload.** The
-build behind this document publishes 125 of them — this one, `genes/index.html`,
+build behind this document publishes 126 of them — this one, `genes/index.html`,
 [`methods.html`](#methodshtml), one per published gene and one register per published gene with an open literature question — and each has an entry
 in `files` giving the sha256 of the bytes served at it. A page is published
 output, so it is verifiable output.
@@ -476,13 +476,13 @@ carries what ranks or filters a row and the path to fetch the rest — and none 
 the evidence itself.
 
 **Which genes are listed.** One row per gene an external authority already
-treats as a congenital heart disease gene — 119 genes today, on either of two
+treats as a congenital heart disease gene — 120 genes today, on either of two
 warrants:
 
 - a **ClinGen** record classifying it `Limited` or better for a disease in scope
   here (100 genes), or
 - **two or more Gene Curation Coalition submitters** independently asserting it
-  at `Limited` or better for one, where no ClinGen panel disputes it (19 genes).
+  at `Limited` or better for one, where no ClinGen panel disputes it (20 genes).
 
 A disease is in scope when it is one of the terms this atlas lists, and a term
 is listed only if an external authority treats it as congenital heart disease,
@@ -499,7 +499,7 @@ and `SCP006` admits it only if Orphanet records a structural heart phenotype for
 it at `Frequent (79-30%)` or stronger. Every term and its warrant is published in
 [`scope.json`](#scopejson). Every bundle carries `admitted_by`, naming the
 one warrant that admitted that gene. That makes the whole chain a mirrored
-decision rather than a curated one: 117 of the 119 genes carry no assertion
+decision rather than a curated one: 118 of the 120 genes carry no assertion
 authored here, and `atlas_curation` is the field that says which.
 
 **The two warrants are not symmetric, deliberately.** ClinGen admits alone
@@ -513,7 +513,7 @@ to admit a gene alone must be trusted to refuse one.
 
 **Read `atlas_curation` before presenting a row as curated content.** Every
 `headline_confidence` is an upstream expert panel's call and never this atlas's,
-and on 117 of the 119 rows there is no assessment by this atlas behind it at all.
+and on 118 of the 120 rows there is no assessment by this atlas behind it at all.
 
 **This population widened on 2026-08-06, from 23 genes to 92.** A consumer
 written against the earlier data will have seen only `"definitive"` in
@@ -583,8 +583,8 @@ assumptions are now false — see the next section.
   nothing"), and asserting it for a gene nobody has assessed would state a
   conclusion no authority reached.
 - `atlas_curation` is `"curated"` when the atlas holds at least one curated
-  assertion for the gene and `"not_yet_curated"` when it holds none — 117 of the
-  119 rows published today. It is about *this* resource's own work and says
+  assertion for the gene and `"not_yet_curated"` when it holds none — 118 of the
+  120 rows published today. It is about *this* resource's own work and says
   nothing about the gene's validity: an uncurated row still carries whatever
   `headline_confidence` an expert panel assigned, which is exactly why the gene
   is listed. Read this rather than testing
@@ -613,10 +613,11 @@ assumptions are now false — see the next section.
   alone — check `validity_state` for that.
 - **`headline_confidence: null` and `"submitter_curated"` are now in the
   payload, and a consumer written before 2026-08-06 will not have seen them.**
-  Measured against a real build (2026-11-14): `headline_confidence` is
+  Measured against a real build (2026-12-28): `headline_confidence` is
   `"definitive"` on 42 rows, `"limited"` on 47, `"moderate"` on 10, `"strong"` on
-  1 and `null` on 19; `validity_state` is `"expert_curated"` on 100 and
-  `"submitter_curated"` on 19. (42/45/10/1/21 and 98/21 on 2026-10-25;
+  1 and `null` on 20; `validity_state` is `"expert_curated"` on 100 and
+  `"submitter_curated"` on 20. (42/47/10/1/19 and 100/19 on 2026-11-14;
+  42/45/10/1/21 and 98/21 on 2026-10-25;
   23/43/9/1/16 and 76/16 on 2026-08-06.) Every `null` headline is on a
   `"submitter_curated"` row — no panel graded the gene, and `admitted_by` names
   the submitters instead. Until 2026-08-05 all 23 published rows carried
@@ -627,7 +628,7 @@ assumptions are now false — see the next section.
 
 - **`limited` is not a weak yes.** It is a ClinGen expert panel saying the
   gene-disease case is *not yet made* — few probands, or evidence that is
-  suggestive but not compelling. 47 of the 119 rows carry it, so a consumer that
+  suggestive but not compelling. 47 of the 120 rows carry it, so a consumer that
   renders the string with no gloss, or that colours it on a good-to-bad ramp
   without saying what the rungs mean, presents the plurality of this atlas as
   better supported than the grading authority does. The site's own pages carry
@@ -667,7 +668,7 @@ assumptions are now false — see the next section.
 - **An empty `confidence_by_lesion_group` does not mean "not assessed."** It
   means this atlas has recorded no lesion group for the gene, which is a fact
   about this resource's curation queue and says nothing about the gene's
-  validity. Measured against a real build (2026-11-14), 98 of the 119 published
+  validity. Measured against a real build (2026-12-28), 98 of the 120 published
   rows carry a non-null `headline_confidence` together with
   `"confidence_by_lesion_group": {}` — an expert panel graded each of them, and
   no curator here has written an assertion for them yet. TBX5 and NR2F2 are the
@@ -696,7 +697,7 @@ assumptions are now false — see the next section.
 
 ## `genes/index.html`
 
-The browse page: the same 119 rows `genes/index.json` publishes, rendered as a
+The browse page: the same 120 rows `genes/index.json` publishes, rendered as a
 table a person can read and filter. Each row carries the HGNC id and the
 symbol — both linked to that gene's page — `headline_confidence`, the disease
 it is graded for, the gene's `independent_datasets` as a strip (one glyph
@@ -710,7 +711,7 @@ in the build rather than every value the vocabulary allows. Above them, one
 line says each classification is an external authority's, for the disease it
 names, which for many genes here is a syndrome rather than CHD, and links
 [`methods.html#scope`](#methodshtml) for the admission rule and the grade key.
-19 of the 119 genes have no headline at all — they are admitted on submitter
+20 of the 120 genes have no headline at all — they are admitted on submitter
 agreement and carry `null` — and the browse page renders an em dash (—) in
 their confidence and graded-for cells, as it does for every empty cell. The
 confidence menu offers no value for them: only *any confidence* shows them. A
@@ -721,7 +722,7 @@ stays the bare grade.
 
 **Every row is rendered by the build, and the inline script only hides rows.**
 There is no empty `<tbody>` filled in by a fetch, so `curl`, a crawler and a
-reader with JavaScript disabled all get the complete table of 119 genes,
+reader with JavaScript disabled all get the complete table of 120 genes,
 unfiltered — which is what the page shows before anyone touches a control in
 any case. Nothing is loaded from anywhere: the stylesheet and the script are
 inline, and the page makes no external request.
@@ -822,7 +823,7 @@ abridged, and each is documented in full further down.
   where the mirrored classification lives.
 - `functional` holds **every** functional record about the gene, not only those
   an assertion cites.
-- `atlas_curation` reads the same here as on the browse row. On the 117 genes
+- `atlas_curation` reads the same here as on the browse row. On the 118 genes
   published today without curation here it is `"not_yet_curated"`, and
   `assertions`, `publications` and `functional` are then empty arrays: the page
   is the panel's classification plus whatever this atlas has recorded, which
@@ -909,12 +910,12 @@ behind those fields live:
     same disease and mode of inheritance (ClinGen's file does, for FOXE3,
     which this atlas does not publish), and keyed on (`disease`, `moi`) alone
     their two records would merge.
-  - **`report_url` does not always lead back to the submission.** Of the 471
-    GenCC records across the 119 gene bundles, 188 publish `report_url: null`
+  - **`report_url` does not always lead back to the submission.** Of the 474
+    GenCC records across the 120 gene bundles, 190 publish `report_url: null`
     and 76 more point at `https://panelapp-aus.org` — a homepage, not a
-    submission — so 264 of the 471 offer a reader no published route back to
-    the record behind the classification (measured 2026-11-14; 265 of 470 on
-    2026-10-25, 157 of 266 on 2026-08-06, before the population widened). Attribute these to their
+    submission — so 266 of the 474 offer a reader no published route back to
+    the record behind the classification (measured 2026-12-28; 264 of 471 on
+    2026-11-14, 265 of 470 on 2026-10-25, 157 of 266 on 2026-08-06, before the population widened). Attribute these to their
     `submitter` and present them as classifications this atlas mirrors; do not
     render them as though every one resolves to a citable report. The bundle
     publishes PanelApp Australia's homepage as GenCC gave it. Since `2.19` the
@@ -941,7 +942,7 @@ behind those fields live:
   `validity` key, so a consumer can tell "no authority has assessed this
   gene" from "the field is missing" without guessing. **Two of the three are
   reachable in the payload since 2026-08-06**: measured on a real build
-  (2026-11-14), 100 bundles say `"expert_curated"` and 19 say `"submitter_curated"`. Before the
+  (2026-12-28), 100 bundles say `"expert_curated"` and 20 say `"submitter_curated"`. Before the
   gate widened only the first occurred, because a gene was published on an
   in-scope ClinGen `Definitive` call and that made it `"expert_curated"` by
   construction. `"uncurated"` remains unreachable — a published gene has at
@@ -973,7 +974,7 @@ ClinGen's word:
   "submitters": ["Ambry Genetics", "Labcorp Genetics (formerly Invitae)"] }
 ```
 
-`authority` is `"clingen"` on 100 of the 119 genes and `"gencc_agreement"` on 19.
+`authority` is `"clingen"` on 100 of the 120 genes and `"gencc_agreement"` on 20.
 **Every key is present on every gene** — `submitters` is `[]` rather than absent
 where ClinGen admitted the gene, and `classification`/`disease`/`disease_label`/
 `panel` are `null` rather than absent where GenCC did — because an object whose
@@ -1019,22 +1020,22 @@ be exactly that.
 
 Neither key appears in `genes/index.json` — the browse rows carry
 `validity_state` instead, which separates the same two populations
-(`"expert_curated"` 100, `"submitter_curated"` 19). Fetch the bundle for the
+(`"expert_curated"` 100, `"submitter_curated"` 20). Fetch the bundle for the
 warrant itself.
 
 ### The bundle's `burden` array: per study, never pooled
 
 Published rare-variant statistics for the gene, one object per
 (study, cohort stratum, variant class, consequence class, frequency threshold).
-**1219 rows reach the API**, across 119 of the 119 published genes, from
+**1234 rows reach the API**, across 120 of the 120 published genes, from
 3 studies (PMID:34324492, PMID:40127276, PMID:42230622), contributing
-77, 216, 926 rows respectively. `mirrors/burden.tsv` holds 1,843 rows for 185 genes; the other 624,
+77, 222, 935 rows respectively. `mirrors/burden.tsv` holds 1,858 rows for 186 genes; the other 624,
 covering 66 genes, are for genes the site does not publish and reach no
 bundle and no page. They are held
 so that widening the publication gate later needs no re-mirroring — which is
 exactly what happened on 2026-08-06, when the gate widened from 23 genes to 92
 and 625 already-mirrored rows became fetchable with no change to the mirror.
-The same reason `mirrors/genes.tsv` registers 186 genes and 119 publish.
+The same reason `mirrors/genes.tsv` registers 187 genes and 120 publish.
 
 **Terms.** A *burden test* compares how often cases and controls carry
 qualifying rare variants in a gene (case-control). A *CNV burden* test does the
@@ -1118,19 +1119,19 @@ and differs only in what "expected" meant:
 | `mutation_model` | `expected_count` | `expected_count` | `enrichment_ratio` |
 | `none` | nothing (a case series) | neither | none, and no `pvalue` |
 
-**Both `control_cohort` (1111 rows) and `mutation_model` (108 rows) appear today;
+**Both `control_cohort` (1123 rows) and `mutation_model` (111 rows) appear today;
 `none` does not.** PMID:40127276 contributes the `mutation_model` rows — de novo
 mutations in 3,887 trios against a mutability-based expectation — and they carry
 null control fields, a non-null `expected_count`, and an `enrichment_ratio`
 rather than an odds ratio. A consumer that reads only `n_control_carriers` will
-see `null` on 108 of the 1,219 rows, several of which are the strongest results the
+see `null` on 111 of the 1,234 rows, several of which are the strongest results the
 atlas publishes. The build refuses to publish a row whose statistic contradicts
 its comparator.
 
 **`consequence_class` is not a partition: `damaging` is the union of `lof` and
 `missense_damaging`.** PMID:40127276 reports its primary analysis over
 loss-of-function and damaging missense together, and publishes that composite
-alongside its two components — 72 of the 1219 rows. Its `n_case_carriers` is
+alongside its two components — 74 of the 1234 rows. Its `n_case_carriers` is
 exactly the sum of the two component rows for the same gene, stratum and
 comparator, verified on every one. **Summing `n_case_carriers` across
 `consequence_class` therefore double-counts those variants.** Group by
@@ -1157,7 +1158,7 @@ Six obligations, each of which is a wrong claim if you get it wrong:
    "∞" each say something the row does not.
 3. **An absent (stratum, consequence) cell is not a null result — but why it is
    absent is the study's rule, not the atlas's.** Read it per study rather than
-   as one law. For `PMID:42230622`, zero of its 1,468 mirror rows have no case
+   as one law. For `PMID:42230622`, zero of its 1,477 mirror rows have no case
    carrier *and* no control carrier, so a 2×2 of all zeros supports no test and
    that study emitted none. The other two do not follow the same rule:
    `PMID:34324492` tests one consequence class by construction (CNV deletions),
@@ -1172,15 +1173,15 @@ Six obligations, each of which is a wrong claim if you get it wrong:
 4. **Do not filter out `consequence_class: "synonymous"`.** It is a study's own
    negative control — synonymous variants should show no enrichment — and where
    one is significant, that gene's comparison is poorly calibrated, which a
-   reader can only see if you show it. **It is not available everywhere:** 342
-   of the 1219 published rows are synonymous and all of them come from
+   reader can only see if you show it. **It is not available everywhere:** 345
+   of the 1234 published rows are synonymous and all of them come from
    `PMID:42230622`. The other two studies publish no synonymous row at all, so
    their results have no negative control on this page and must be read without
    one. (This obligation once called synonymous "the most numerous class, 435
    rows against 345 loss-of-function", measured against a one-study corpus; then
    "92 loss-of-function and 69 synonymous", measured against the 23-gene
    population. Then "306 and 261" over the 92-gene population. All three went
-   stale the same way. Today loss-of-function is 404 and synonymous 342, beside
+   stale the same way. Today loss-of-function is 409 and synonymous 345, beside
    401 damaging missense and 72 damaging composite —
    re-derive these rather than citing them.)
 5. **Read `pvalue_adjusted` where it is present.** A raw and a corrected
@@ -1252,8 +1253,8 @@ of its de novo arm (Poisson, 3,887 trios) and its case-control arm (Fisher,
 alleles against gnomAD), by the joint local false discovery rate method of
 Jiang & Yu 2017 (PMID:28011772).
 
-**108 combined results reach the API**, across 36 published genes.
-`mirrors/burden_combined.tsv` holds 126 rows for 42 genes: one per arm pair for
+**111 combined results reach the API**, across 37 published genes.
+`mirrors/burden_combined.tsv` holds 129 rows for 43 genes: one per arm pair for
 every panel gene in `mirrors/genes.tsv`, wider than the publication gate for the
 reason `burden.tsv` is. Every row's arms are `burden` rows (BUR020 refuses one
 that is not), matched on `study`, `gene`, `cohort_stratum`, `lesion_group` and
@@ -1389,7 +1390,7 @@ cannot be confused with "the build dropped it".
 **That is still the real shape for a gene no profile dataset's rows mention.**
 `mirrors/profiles/E-MTAB-6814.tsv` is committed, and `manifest.json`'s
 `counts.profile_genes`/`counts.profile_datasets` say how far that reaches:
-119 genes carry a developmental expression profile, across 1 dataset. Most
+120 genes carry a developmental expression profile, across 1 dataset. Most
 published genes carry the populated shape today, not the empty one above.
 The nested shape below is illustrative — restructured for
 readability (a real gene's `stages` runs to a dozen or more entries, one per
@@ -1572,7 +1573,7 @@ never goes through that mechanism at all: it has no gene column, so
   *lowest* percentile in that run, so an unexpressed gene never reads above
   the median it shares with every other unexpressed one. `n_genes` is the
   size of the *source* transcriptome that cell's grid was built from — tens
-  of thousands of genes, never the 119 this atlas publishes — because "top 4%"
+  of thousands of genes, never the 120 this atlas publishes — because "top 4%"
   names no population without its denominator.
 
 **Percentiles are not comparable across organs, and — more importantly — not
@@ -1591,7 +1592,7 @@ development where none occurred, or miss it where it did.
 
 **Why the quantile grid is published at all, and exactly how far that goes.**
 A percentile's input is the whole source transcriptome — tens of thousands of
-genes — and this atlas publishes 119 of them; design decision D32 forbids
+genes — and this atlas publishes 120 of them; design decision D32 forbids
 re-hosting the matrix a percentile was read against. Without a published grid,
 `median_percentile` would be a number nobody outside this atlas could check.
 [`omics/profile_quantiles/<accession>.json`](#omicsprofile_quantilesaccessionjson)
@@ -1606,9 +1607,9 @@ data.
 ### The bundle's `cell_type_expression` object: a cell-type profile, never a contrast
 
 On every gene bundle. Always present, and `{"datasets": []}` for a gene no
-cell-type dataset covers. `hoc` (Farah et al. 2024) covers 118 of the 119
-published genes. CRIPTO has none: the source uses its previous symbol, TDGF1,
-and only approved symbols are joined.
+cell-type dataset covers. `hoc` (Farah et al. 2024) covers 118 of the 120
+published genes. CRIPTO has none (the source calls it TDGF1); KAT6B has none (the
+slice predates it).
 
 A low or absent value is not evidence against a gene: it describes the cells
 sampled, not the gene's role. Per-region values pool 9 to 15 weeks of
@@ -1640,8 +1641,8 @@ abridged:
 ### The bundle's `literature` object: searches, a triage tally, paper tallies, approved findings and the synthesis
 
 On every gene bundle (since `2.21`). Always present; a gene with no
-`curation/literature` file carries exactly the empty shape below, as 116 of the
-119 published genes do today.
+`curation/literature` file carries exactly the empty shape below, as 117 of the
+120 published genes do today.
 
 ```json
 { "searches": [], "triage": { "included": 0, "excluded": {}, "pending": 0 },
@@ -2058,8 +2059,8 @@ line. On a page with cell-type data and a bulk profile it reads "Cell-type value
 9 to 15 weeks and the timeline below is from bulk tissue; a low or absent value
 is not evidence a gene is unimportant to heart development." and the cell-type
 block follows, its folded key ending with a link, *How to read cell-type
-figures*, to `methods.html#expression`. On a page without, CRIPTO's alone
-today, it reads "Every measurement below is from bulk tissue: a low or absent
+figures*, to `methods.html#expression`. On a page without, CRIPTO's and
+KAT6B's today, it reads "Every measurement below is from bulk tissue: a low or absent
 figure is not evidence a gene is unimportant to heart development." and links
 [`methods.html#expression`](#methodshtml) as *How to read these figures*. That
 section states the argument in full with the reading notes this section folded
@@ -2086,14 +2087,14 @@ fixed bins wherever the grid draws one. Every figure is in the tables folded und
 stages* (the count is the dataset's): one per cardiac tissue sampled, or one of
 stages where none is, and one for the other organs.
 
-For the 116 genes published today with no curation here, the card's curation
+For the 117 genes published today with no curation here, the card's curation
 sentence says exactly that:
 
 > Not yet curated by the atlas: every classification on this page is a ClinGen
 > expert panel's or a named curator's.
 
-That wording renders on 98 of those 116 pages, the genes a ClinGen panel holds
-an in-scope record for. The 18 admitted on submitter agreement have no panel
+That wording renders on 98 of those 117 pages, the genes a ClinGen panel holds
+an in-scope record for. The 19 admitted on submitter agreement have no panel
 classification to describe, and say so instead:
 
 > Not yet curated by the atlas, and no ClinGen expert panel has graded this
@@ -2269,11 +2270,11 @@ rows already carry their own `gene` column, so a consumer filters one way
 everywhere. Where the two exist side by side they agree; `genes` is the one
 `count` is built from.
 
-`mirrors/genes.tsv` holds 186 rows — exactly the genes ClinGen or GenCC curates
-within the scope `curation/chd_scope.yaml` declares, of which 119 clear the
+`mirrors/genes.tsv` holds 187 rows — exactly the genes ClinGen or GenCC curates
+within the scope `curation/chd_scope.yaml` declares, of which 120 clear the
 publication gate — across ten columns. The six identity columns (`name`,
 `locus`, `ensembl_gene`, `ncbi_gene`, `uniprot`, `mane_select`) are populated on
-all 186 rows (re-measured 2026-11-14). **All ten columns reach a published byte
+all 187 rows (re-measured 2026-12-28). **All ten columns reach a published byte
 since `2.17`**; before it, `ensembl_gene`, `ncbi_gene`, `locus`, `uniprot` and
 `mane_select` reached none. `hgnc_id` and `symbol` are published on every gene
 bundle and index row; `name`, `aliases` and — since `2.13` — `prev_symbols` are
@@ -2697,8 +2698,8 @@ every validity record's disease by bare MONDO id; this is the table those ids
 resolve against, in the same way [`cohorts.json`](#cohortsjson) resolves a
 burden row's cohort ids.
 
-**104 terms**, sorted by `id`. 68 are attributed to an authority that curates
-them (a ClinGen expert panel, or a named GenCC submitter); **36** are admitted
+**105 terms**, sorted by `id`. 68 are attributed to an authority that curates
+them (a ClinGen expert panel, or a named GenCC submitter); **37** are admitted
 on Orphanet's phenotype frequencies (`admitted_by:
 "orphanet_phenotype_frequency"`), the path added in `2.15` for syndromes where
 structural CHD is frequent but not part of the diagnosis.
@@ -2904,7 +2905,7 @@ fraction of a frame.
   For a gene the terms are its approved symbol, its HGNC id, its name, its
   current aliases and — since `2.13` — the symbols HGNC has **withdrawn** from
   it, in that order. A withdrawn symbol is what a paper published ten years ago
-  called the gene, and 48 of the 119 indexed genes have one: `HOS` finds TBX5,
+  called the gene, and 49 of the 120 indexed genes have one: `HOS` finds TBX5,
   `VEGF` finds VEGFA, `HTX1` finds ZIC3.
 
   **A term can name more than one record, and that is not a defect to
@@ -2920,12 +2921,12 @@ fraction of a frame.
   and would dominate the size of the file every visitor downloads; a dataset has
   no title or description of its own, so its accession is the only string naming
   it, and that already resolves through `datasets.json`.
-- Genes come from the **published** set — the same 119 genes `genes/index.json`
+- Genes come from the **published** set — the same 120 genes `genes/index.json`
   lists and `genes/<slug>.json` serves, each one admitted by an external
   authority under the rule above. Deliberately not the assertion set: keyed on
-  that, the index would hold one record while the site published 119 bundles, so
+  that, the index would hold one record while the site published 120 bundles, so
   a visitor typing GATA4 would get nothing while `genes/HGNC_4173.json` was
-  being served. Deliberately not the 186-gene mirror registry either, which
+  being served. Deliberately not the 187-gene mirror registry either, which
   would offer 67 results whose `path` names a bundle no builder wrote. A gene outside the
   published set is not searchable because it has no page to open.
 - **A search record carries no curation or confidence signal.** `kind`, `id`,
@@ -2937,8 +2938,8 @@ fraction of a frame.
   **cannot be met from this file alone**. A typeahead built on it must join each
   hit back to `genes/index.json`, or fetch the bundle at `path`, before it
   labels a result as anything beyond a name that matched. This is not a
-  hypothetical gap: of the 119 genes indexed today, 117 are `"not_yet_curated"`
-  (measured 2026-11-14), and 19 carry no expert-panel grade at all, so a UI that
+  hypothetical gap: of the 120 genes indexed today, 118 are `"not_yet_curated"`
+  (measured 2026-12-28), and 20 carry no expert-panel grade at all, so a UI that
   presents a search hit as atlas-curated content would be wrong about nearly
   every one of them.
 
@@ -2985,12 +2986,12 @@ the browse row and the bundle, and is always written alongside
 *different* mirrored sources. A single source split against itself would set
 `has_conflicting_evidence` without setting this one — that is why the two
 fields are not redundant — but that split does not currently occur among the
-186 genes these mirrors curate within CHD scope (measured 2026-11-14: the 8
+187 genes these mirrors curate within CHD scope (measured 2026-12-28: the 8
 genes that set one flag set both).
 
 **Every published gene that sets both flags today is in the table below — and
 none of them is contested for the disease it is graded on.** Measured against a
-real build (2026-11-14): of the 186 mirrored genes, 8 set
+real build (2026-12-28): of the 187 mirrored genes, 8 set
 `has_conflicting_evidence`, and the same 8 set `has_source_discordance`. 6 are
 published. ClinGen's RASopathy Gene Curation Expert Panel grades each
 `Definitive` for the syndrome it was admitted on and marks it `Disputed` for a
@@ -3091,11 +3092,11 @@ The list is always present and may be empty. Every group it names is a key of
 ### The same failure in a second shape: a gene the atlas has not curated
 
 `headline_confidence` is published for every gene, curated here or not, so a
-consumer that renders it alone presents 98 of the 119 published genes — every
+consumer that renders it alone presents 98 of the 120 published genes — every
 gene this atlas has not curated and a ClinGen panel has graded — as this
 atlas's assessment of them. It is not: it is a ClinGen expert panel's, and this
 atlas has recorded nothing about those genes beyond republishing it with its
-provenance. On the other 19 genes not yet curated here it is `null` — no panel
+provenance. On the other 20 genes not yet curated here it is `null` — no panel
 graded the gene, and `admitted_by` names the GenCC submitters whose agreement
 admitted it instead.
 

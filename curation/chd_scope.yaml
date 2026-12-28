@@ -28,12 +28,13 @@
 # is a transcription of the cited authority's position, never an argument made
 # here.
 #
-# Measured 2026-11-14 across these 104 terms: 13 are used by ClinGen's
+# Measured 2026-12-28 across these 105 terms: 13 are used by ClinGen's
 # Congenital Heart Disease GCEP, 11 by another ClinGen expert panel, 44 by a
-# GenCC submitter, and 36 are admitted on Orphanet's frequencies. None is
+# GenCC submitter, and 37 are admitted on Orphanet's frequencies. None is
 # unattributable. (105 terms from 2026-10-25, 45 of them GenCC's, until
-# MONDO:0016460 left with its only GenCC row; 68 terms until 2026-10-25: 13,
-# 10 and 45.)
+# MONDO:0016460 left with its only GenCC row on 2026-11-14; 104 until
+# MONDO:0011365, KAT6B's SBBYS syndrome, on 2026-12-28; 68 terms until
+# 2026-10-25: 13, 10 and 45.)
 #
 # NINE TERMS ARE SCOPED ONLY BY A COMMERCIAL CLINICAL LABORATORY, and are kept
 # rather than dropped. Clinical labs curate for test-panel inclusion, a more
@@ -689,6 +690,17 @@ diseases:
     attributed_to: Orphanet
     orphanet: ORPHA:3071
     admitted_on: 2026-10-25
+  - id: MONDO:0011365
+    label: blepharophimosis - intellectual disability syndrome, SBBYS type
+    reason: >-
+      Orphanet records, for Blepharophimosis-intellectual disability syndrome, SBBYS type
+      (ORPHA:3047): ventricular septal defect at Frequent (79-30%); atrial septal defect
+      at Frequent (79-30%); patent ductus arteriosus at Frequent (79-30%);
+      atrioventricular canal defect at Frequent (79-30%).
+    admitted_by: orphanet_phenotype_frequency
+    attributed_to: Orphanet
+    orphanet: ORPHA:3047
+    admitted_on: 2026-12-28
   - id: MONDO:0011531
     label: Noonan syndrome 2
     reason: >-

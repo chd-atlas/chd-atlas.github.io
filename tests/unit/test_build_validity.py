@@ -627,19 +627,19 @@ def test_admission_provenance_names_the_one_warrant_that_admitted_the_gene(
     assert institutions.count("ClinGen") == 1, "ClinGen counted once, not once per source"
 
 
-def test_the_committed_mirrors_publish_one_hundred_nineteen_genes_across_four_rungs(
+def test_the_committed_mirrors_publish_one_hundred_twenty_genes_across_four_rungs(
     repository_validity: dict[str, GeneValidity],
 ) -> None:
     """A regression pin on the live corpus, not a restatement of the rule above.
 
-    **Pinned as a composition, not as a total.** 119 alone is one number that a
+    **Pinned as a composition, not as a total.** 120 alone is one number that a
     scope edit and a mirror refresh can move in opposite directions and leave
     unchanged, and it says nothing about which warrant admitted what. The split
     is what `docs/data-api.md`, `index.html`'s counts and every chip on the site
-    are written against: measured 2026-11-14, 100 genes carry a ClinGen record
-    at or above the floor and 19 are admitted on GenCC agreement alone -- the
-    total held while SEMA3E and ZFPM2 moved warrant, when ClinGen's refresh
-    graded both Limited (98 and 21 from 2026-10-25). (92 = 76 + 16 until the
+    are written against: measured 2026-12-28, 100 genes carry a ClinGen record
+    at or above the floor and 20 are admitted on GenCC agreement alone, KAT6B the
+    twentieth, through SBBYS syndrome (100 and 19 from 2026-11-14, when ClinGen's
+    refresh graded SEMA3E and ZFPM2 Limited; 98 and 21 from 2026-10-25). (92 = 76 + 16 until the
     Orphanet scope path admitted Noonan, Costello, Adams-Oliver and the other
     syndromes where CHD is frequent but not definitional, and NOTCH1's own
     ClinGen term; issue #8.)
@@ -649,13 +649,13 @@ def test_the_committed_mirrors_publish_one_hundred_nineteen_genes_across_four_ru
     rather than a replacement.
     """
     published = published_genes(repository_validity)
-    assert len(published) == 119
+    assert len(published) == 120
 
     by_warrant = Counter(
         admission_provenance(repository_validity[gene])["admitted_by"]["authority"]  # type: ignore[index]
         for gene in published
     )
-    assert by_warrant == {"clingen": 100, "gencc_agreement": 19}
+    assert by_warrant == {"clingen": 100, "gencc_agreement": 20}
 
     by_grade = Counter(
         record.classification

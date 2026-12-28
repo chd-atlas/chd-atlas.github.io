@@ -1391,7 +1391,7 @@ def test_ingest_all_survives_a_scope_shrink(pinned: Pinned, tmp_path: Path) -> N
     result = ingest_all(repo)
 
     counts = [(r.source_id, r.rows_written, r.rows_outside_registry) for r in result.results]
-    assert counts == [("hgnc", 186, 2), (SOURCE, 6, 6)]
+    assert counts == [("hgnc", 187, 2), (SOURCE, 6, 6)]
     assert result.pruned == tuple(
         PrunedRows(table, relative, ENO1, pinned.planted[relative])
         for relative, (table, _) in sorted(CONVERTER_ROWS.items())
