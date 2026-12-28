@@ -117,7 +117,7 @@ def test_no_audain_2026_row_has_no_carrier_on_either_side() -> None:
     side". Against the workbook, 417 of
     the 417 checkable absences were consistent with "no carrier either side"
     when measured over the study's earlier 1,192 rows (2026-08-05); that was not
-    re-measured over the 1,468 rows now committed, and the rest cannot be
+    re-measured over the 1,477 rows now committed, and the rest cannot be
     checked.
     """
     rows = _burden_rows("PMID:42230622")

@@ -500,6 +500,7 @@ def test_the_burden_census_in_the_doc_is_the_census_the_build_publishes(site: Pa
     synonymous = sum(1 for r in published if r["consequence_class"] == "synonymous")
     lof = sum(1 for r in published if r["consequence_class"] == "lof")
     composite = sum(1 for r in published if r["consequence_class"] == "damaging")
+    missense = sum(1 for r in published if r["consequence_class"] == "missense_damaging")
     unbounded = sum(1 for r in published if r["effect_bound"] is not None)
 
     # Each claim, in the exact spelling the document uses.
@@ -515,7 +516,10 @@ def test_the_burden_census_in_the_doc_is_the_census_the_build_publishes(site: Pa
 
     assert f"{unbounded} published rows today" in section
     assert f"{synonymous} of the {len(published)} published rows are synonymous" in section
-    assert f"loss-of-function is {lof} and synonymous {synonymous}" in section
+    assert (
+        f"loss-of-function is {lof} and synonymous {synonymous}, beside {missense} "
+        f"damaging missense and {composite} damaging composite"
+    ) in " ".join(section.split())
     assert f"{composite} of the {len(published)} rows" in section
 
     # The per-study split, and the gene the widened gate admitted with no burden

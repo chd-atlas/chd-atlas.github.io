@@ -1860,7 +1860,7 @@ def _entry(source_id: str, **changes: Any) -> dict[str, Any]:
 class Repinned:
     """ClinGen v1 (the committed rows), hgnc, toy_burden and Mondo pinned and cached; then v2.
 
-    The registry is the committed 186 genes (A). The hgnc package also carries
+    The registry is the committed 187 genes (A). The hgnc package also carries
     SLC11A1 (B) and A1BG (Z), the burden package six HGNC:10023 rows and the
     same six for SLC11A1, and the Mondo package every committed row plus
     yellow nail syndrome's, which its filter leaves out. Every mirror is then

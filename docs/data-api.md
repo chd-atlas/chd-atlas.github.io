@@ -1182,7 +1182,7 @@ Six obligations, each of which is a wrong claim if you get it wrong:
    "92 loss-of-function and 69 synonymous", measured against the 23-gene
    population. Then "306 and 261" over the 92-gene population. All three went
    stale the same way. Today loss-of-function is 409 and synonymous 345, beside
-   401 damaging missense and 72 damaging composite —
+   406 damaging missense and 74 damaging composite —
    re-derive these rather than citing them.)
 5. **Read `pvalue_adjusted` where it is present.** A raw and a corrected
    p-value can point opposite ways: CHD7 in `PMID:34324492` is `0.0068` raw and
