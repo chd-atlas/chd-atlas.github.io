@@ -2717,8 +2717,8 @@ def _study_finding_summary(study_rows: Sequence[BurdenRow]) -> str:
         return (
             '<div class="finding-card finding-nominal">'
             '<div class="finding-badge">Uncorrected p only</div>'
-            '<div class="finding-summary">Nominal enrichment (<em>p</em> &lt; 0.05); this '
-            "study publishes no corrected p for this gene.</div>"
+            '<div class="finding-summary">Nominal enrichment (<em>p</em> &lt; 0.05); the '
+            "results mirrored here from this study carry no corrected p for this gene.</div>"
             "</div>"
         )
     return (
