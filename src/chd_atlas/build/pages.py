@@ -2253,8 +2253,8 @@ def _validity_section(
     laboratory wrote it. Both groups share one header and one vocabulary
     (`_inheritance`, `_date`), so they read across.
 
-    An empty group is a sentence, not a header over no rows: 19 published genes
-    have no panel record at all (measured 2026-11-14; 21 on 2026-10-25), and an
+    An empty group is a sentence, not a header over no rows: 20 published genes
+    have no panel record at all (measured 2026-12-28; 19 on 2026-11-14), and an
     empty "Expert
     panel" table reads as a rendering fault rather than as that fact.
 

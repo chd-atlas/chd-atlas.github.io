@@ -500,6 +500,7 @@ def test_the_burden_census_in_the_doc_is_the_census_the_build_publishes(site: Pa
     synonymous = sum(1 for r in published if r["consequence_class"] == "synonymous")
     lof = sum(1 for r in published if r["consequence_class"] == "lof")
     composite = sum(1 for r in published if r["consequence_class"] == "damaging")
+    missense = sum(1 for r in published if r["consequence_class"] == "missense_damaging")
     unbounded = sum(1 for r in published if r["effect_bound"] is not None)
 
     # Each claim, in the exact spelling the document uses.
@@ -515,7 +516,10 @@ def test_the_burden_census_in_the_doc_is_the_census_the_build_publishes(site: Pa
 
     assert f"{unbounded} published rows today" in section
     assert f"{synonymous} of the {len(published)} published rows are synonymous" in section
-    assert f"loss-of-function is {lof} and synonymous {synonymous}" in section
+    assert (
+        f"loss-of-function is {lof} and synonymous {synonymous}, beside {missense} "
+        f"damaging missense and {composite} damaging composite"
+    ) in " ".join(section.split())
     assert f"{composite} of the {len(published)} rows" in section
 
     # The per-study split, and the gene the widened gate admitted with no burden
@@ -1536,8 +1540,8 @@ def test_the_page_sentences_the_doc_reports_are_the_ones_the_pages_render(site: 
         if not has_cells:
             without.append(bundle["symbol"])
     assert without, "every page opens with the cell-type line; reword the doc's 'without'"
-    for symbol in without:
-        assert f"On a page without, {symbol}'s alone today, it reads" in doc, symbol
+    named = " and ".join(f"{symbol}'s" for symbol in without)
+    assert f"On a page without, {named} today, it reads" in doc, named
     for anchor, label in (
         ("", "How to read this page"),
         ("#rare-variants", "How to read these results"),
@@ -1573,7 +1577,7 @@ def test_the_doc_documents_the_cell_type_expression_bundle_key(site: Path) -> No
     the example is TBX5's own entry, held to the published one through
     `_agrees` like the other real examples, and the coverage sentence is held
     to `counts` and to the published genes the dataset leaves out, each named
-    (measured that day: 118 of 119, CRIPTO alone without).
+    (measured that day: 118 of 119, CRIPTO alone without; 118 of 120 since KAT6B, 2026-12-28).
     """
     counts = json.loads((site / "manifest.json").read_text())["counts"]
     bundles = _bundles(site)

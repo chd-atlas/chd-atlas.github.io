@@ -1252,7 +1252,12 @@ def test_polars_pattern_engine_agrees_with_python_re(tmp_path: Path) -> None:
     # ingest added `mane_transcripts.tsv` (186 rows x 7 pattern-checked columns
     # = 1,302) and `mane_exons.tsv` (2,857 rows x 3 = 8,571), the per-column
     # non-null counts read with `read_table`; 9,873 in all.
-    assert total_compared == 234_557
+    #
+    # **234,557 -> 234,805 on 2026-12-28**, when KAT6B entered the registry through
+    # SBBYS syndrome: genes.tsv +1 x 2, burden.tsv +12 case-control rows x 4 and
+    # +3 de novo rows x 3, burden_combined.tsv +3 x 3, mane_transcripts.tsv +1 x 7,
+    # mane_exons.tsv +18 x 3 and profiles/E-MTAB-6814.tsv +119 = 248.
+    assert total_compared == 234_805
 
     for pattern in patterns:
         compiled = re.compile(pattern)
