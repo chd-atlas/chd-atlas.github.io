@@ -429,7 +429,7 @@ def test_a_published_genes_identity_ids_are_held_to_the_rule_the_build_refuses_o
         assert issues == []
     else:
         assert [(issue.code, issue.severity) for issue in issues] == [("GEN004", Severity.ERROR)]
-        assert issues[0].message.startswith("HGNC:11604 is published")
+        assert issues[0].message.startswith("HGNC:11604 has a page on the site")
         assert f"these ids: {problem}; the build refuses" in issues[0].message
     assert validate_identity_ids(None, {"HGNC:11604"}, "mirrors/genes.tsv") == []
     # A registry that reads and holds no row is one GEN004 naming it -- never

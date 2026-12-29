@@ -33,6 +33,12 @@ from chd_atlas.build.burden import (
     load_burden,
     load_combined,
 )
+from chd_atlas.build.candidate_pages import build_candidate_pages
+from chd_atlas.build.candidates import (
+    build_candidates,
+    describe_candidates,
+    other_disease_validity,
+)
 from chd_atlas.build.cell_types import cell_type_census, gene_cell_type_expression
 from chd_atlas.build.concordance import (
     cohort_families,
@@ -63,6 +69,7 @@ from chd_atlas.build.scope import build_scope, scope_warrants
 from chd_atlas.build.search import GeneLabels, build_search
 from chd_atlas.build.validity import gene_validity, published_genes
 from chd_atlas.build.variants import build_variants
+from chd_atlas.candidates import candidate_genes
 from chd_atlas.corpus import Corpus, load_curation
 from chd_atlas.models.assertion import LesionAssertion
 from chd_atlas.orphanet_scope import load_orphanet_tables, pinned_hpo
@@ -260,6 +267,10 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
     # `genes/<id>.json` no builder wrote — the shape the "154 genes published"
     # defect already had once.
     published = published_genes(validity)
+    # The nominated genes the gate has not admitted. Never merged into
+    # `published`: everything below that takes `published` counts, lists or
+    # indexes genes an authority has admitted, and a candidate is not one.
+    candidates = candidate_genes(corpus.candidates, published)
 
     # Read once and handed to both builders below, for the same reason
     # `published` and `symbols` are: a gene page and the bundle it links to
@@ -426,6 +437,32 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
         cell_types=cell_type_expression,
         literature=literature,
     )
+    # The candidate section, from the same evidence mappings the genes were built
+    # from. Its own concordance mapping, because `concordance` is the published
+    # genes' and is rendered as their list.
+    described = describe_candidates(
+        corpus.candidates,
+        candidates,
+        symbols=symbols,
+        validity=validity,
+        other_validity=other_disease_validity(clingen, gencc, scope=scope_terms, genes=candidates),
+        burden=burden,
+        literature=literature,
+        publications={publication.id: publication for publication in corpus.publications},
+    )
+    build_candidates(
+        described,
+        emitter,
+        identities=identities,
+        burden=burden,
+        combined=combined,
+        profiles=expression_profiles,
+        cell_types=cell_type_expression,
+        concordance={
+            gene: gene_concordance(burden.get(gene, ()), families) for gene in sorted(candidates)
+        },
+        literature=literature,
+    )
     build_literature(corpus, emitter, withheld=withheld)
     # The resolution table for the bare cohort ids every burden row carries.
     # Emitted from `corpus.cohorts` -- the whole curated registry, not the subset
@@ -458,7 +495,7 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
     # short forms and chart toggles link to. Every page's nav links it, so a
     # build that skipped this would publish a dead link on all of them.
     build_methods(emitter, cohorts=cohort_registry(corpus.cohorts))
-    build_search(public_corpus, emitter, genes=genes, published=published)
+    build_search(public_corpus, emitter, genes=genes, published=published, candidates=candidates)
     # One integer, for the manifest below; the front page stopped stating it
     # with the doorway page (2026-10-27).
     combined_results = combined_census(combined, published)
@@ -480,6 +517,7 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
         burden_counts={gene: len(rows) for gene, rows in burden.items()},
         publications={publication.id: publication for publication in corpus.publications},
         identities=identities,
+        candidate_count=len(described),
     )
     # The HTML over everything above. Wired here and nowhere else: until this
     # call existed, `pages.py` was imported by its unit test alone, `build_landing`
@@ -536,6 +574,24 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
         published=published,
         symbols=symbols,
         publications={publication.id: publication for publication in corpus.publications},
+        candidates=candidates,
+    )
+    build_candidate_pages(
+        described,
+        emitter,
+        identities=identities,
+        publications={publication.id: publication for publication in corpus.publications},
+        burden=burden,
+        combined=combined,
+        cohorts=cohort_registry(corpus.cohorts),
+        families=families,
+        axes=axes,
+        profiles=expression_profiles,
+        datasets=dataset_registry,
+        phases=corpus.cardiac_phases,
+        cell_types=cell_type_expression,
+        literature=literature,
+        phenotype_labels={} if hpo is None else hpo.labels,
     )
     # `validity` again, and the same object `build_gene_pages` was handed: the
     # browse row's `definitive for` cell and the gene page's `definitive for`
@@ -589,6 +645,10 @@ def build_site(root: Path, out: Path) -> dict[str, str]:
             "cell_type_datasets": cell_type_stats["datasets"],
             "literature_genes": literature_stats.genes,
             "literature_findings": literature_stats.findings,
+            # The candidate section's own two, so no count above has to say
+            # whether it includes a candidate: none does.
+            "candidate_genes": len(described),
+            "candidate_findings": sum(candidate.findings for candidate in described),
         },
     )
     return dict(emitter.checksums)

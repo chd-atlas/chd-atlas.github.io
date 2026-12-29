@@ -120,8 +120,9 @@ def withheld_publications(corpus: Corpus, mirror_citations: Collection[str]) -> 
     A publication is withheld exactly when a literature finding cites it, no
     approved finding does, and nothing else the build publishes does. The
     "nothing else" list is the citers `validate/referential.py` resolves a PMID
-    for -- assertion evidence, functional evidence, featured entries and
-    datasets -- plus what the mirrors cite, passed in as `mirror_citations`: the
+    for -- assertion evidence, functional evidence, featured entries, datasets
+    and candidate nominations, whose study every candidate page names -- plus
+    what the mirrors cite, passed in as `mirror_citations`: the
     burden and combined-burden `study` column (`validate/burden.py` resolves it
     against `publications.yaml`) and the variants mirror's free-text, nullable
     `publication` column, included fail-safe because nothing validates its
@@ -148,6 +149,7 @@ def withheld_publications(corpus: Corpus, mirror_citations: Collection[str]) -> 
         str(dataset.publication) for dataset in corpus.datasets if dataset.publication is not None
     )
     elsewhere.update(str(record.publication) for record in corpus.functional)
+    elsewhere.update(str(entry.nominated_by) for entry in corpus.candidates)
     elsewhere.update(
         str(evidence.publication) for a in corpus.assertions for evidence in a.evidence
     )

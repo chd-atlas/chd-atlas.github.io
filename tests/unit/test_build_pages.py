@@ -1626,16 +1626,18 @@ def _sierant(**overrides: object) -> BurdenRow:
             id="cnv-familywise",
         ),
         pytest.param(
-            # PMID:42230622 publishes no corrected p; this p clears even 0.05/138,609.
+            # The card speaks for the rows it holds. "This study publishes no corrected p"
+            # was false: PMID:42230622's Table 1 does, for 21 genes; Supplementary Data 3,
+            # which is what the mirror holds, does not. This p clears even 0.05/138,609.
             [_burden_row()],
-            ("publishes no corrected p",),
-            ("does not survive", "does not reach"),
+            ("the results mirrored here from this study carry no corrected p for this gene",),
+            ("does not survive", "does not reach", "publishes no corrected p"),
             id="no-correction-published",
         ),
         pytest.param(
             [_sierant(consequence_class="lof", pvalue=0.02, pvalue_adjusted=0.2)],
             ("does not survive this study's correction",),
-            ("publishes no corrected p", "study-wide"),
+            ("carry no corrected p", "study-wide"),
             id="correction-published-not-survived",
         ),
     ],
@@ -12482,7 +12484,7 @@ def test_the_register_introduction_reads_as_approved(tmp_path: Path) -> None:
     assert intro == (
         "<p>The open questions on this gene's approved literature findings, each with its "
         "reason. A question stays open until what the last column names settles it; the "
-        "gene page marks each one.</p>"
+        "gene's page marks each one.</p>"
     ).replace("'", "&#x27;")
 
 

@@ -104,6 +104,20 @@ def register_page_path(gene: HgncId) -> str:
     return f"register/{slug(gene)}.html"
 
 
+def candidate_bundle_path(gene: HgncId) -> str:
+    """Relative URL of one candidate gene's bundle.
+
+    A folder apart from `genes/`, so no consumer that globs or lists `genes/`
+    can take a candidate for a published gene.
+    """
+    return f"candidates/{slug(gene)}.json"
+
+
+def candidate_page_path(gene: HgncId) -> str:
+    """Relative URL of one candidate gene's HTML page, beside its bundle."""
+    return f"candidates/{slug(gene)}.html"
+
+
 # The whole-corpus payloads, named here because two modules have to agree on each
 # and neither owns it: `literature.py` writes these files and `search.py`
 # advertises two of them as the `path` a search result resolves to. Held apart as
@@ -148,6 +162,11 @@ LANDING: Final = "index.html"
 # because `pages.py` writes it and `landing.py` links to it, and nothing in code
 # ties a written path to a path a payload promised.
 GENE_INDEX_PAGE: Final = "genes/index.html"
+
+# The candidate section's list, as data and as a page. Written on every build,
+# with or without a nomination, because every page's nav links the page.
+CANDIDATE_INDEX: Final = "candidates/index.json"
+CANDIDATE_INDEX_PAGE: Final = "candidates/index.html"
 
 # The site's reading notes: what every gene page assumes, written once (D50).
 # `methods.py` writes it here. The shared nav and the gene pages' short forms

@@ -1257,7 +1257,11 @@ def test_polars_pattern_engine_agrees_with_python_re(tmp_path: Path) -> None:
     # SBBYS syndrome: genes.tsv +1 x 2, burden.tsv +12 case-control rows x 4 and
     # +3 de novo rows x 3, burden_combined.tsv +3 x 3, mane_transcripts.tsv +1 x 7,
     # mane_exons.tsv +18 x 3 and profiles/E-MTAB-6814.tsv +119 = 248.
-    assert total_compared == 234_805
+    #
+    # **234,805 -> 235,516 on 2026-12-28**, when four candidate genes were nominated:
+    # genes.tsv +4 x 2, burden.tsv +31 x 4, mane_transcripts.tsv +4 x 7,
+    # mane_exons.tsv +25 x 3 and profiles/E-MTAB-6814.tsv +476 = 711.
+    assert total_compared == 235_516
 
     for pattern in patterns:
         compiled = re.compile(pattern)

@@ -167,6 +167,54 @@ def _literature(literature: Mapping[str, GeneLiterature], gene: str) -> Json:
     return cast(Json, literature.get(gene, EMPTY_GENE_LITERATURE))
 
 
+def evidence_payload(
+    gene: str,
+    *,
+    burden: Mapping[str, Sequence[BurdenRow]],
+    combined: Mapping[str, Sequence[CombinedRow]],
+    profiles: Mapping[str, ExpressionProfile],
+    cell_types: Mapping[str, CellTypeExpression],
+    concordance: Mapping[str, Json],
+    literature: Mapping[str, GeneLiterature],
+) -> dict[str, Json]:
+    """The evidence a gene's bundle carries, whichever section the gene is in.
+
+    `build_genes` and `candidates.build_candidates` both write these objects
+    from here, so a gene that moves between the two sections keeps its evidence
+    byte for byte. None of them is a classification.
+    """
+    return {
+        # Always present, empty when the gene has none, as every object
+        # here is. An absent key would make "no study reported
+        # this gene" indistinguishable from "the build dropped it".
+        "burden": burden_payload(burden.get(gene, ())),
+        # Always present, empty when the gene has none, for the reason
+        # `burden` is. A study's own combination of its arms -- never a
+        # pooling across studies -- whose `local_fdr` is not a corrected p.
+        "burden_combined": combined_payload(combined.get(gene, ())),
+        # Always present, empty ({"datasets": []}) when no profile
+        # dataset's mirror covers this gene -- same rule as `omics`
+        # and `burden` above, for the same reason: an absent key
+        # would make "this gene was not covered by that source
+        # matrix" indistinguishable from "the build dropped it".
+        "expression_profile": _expression_profile(profiles, gene),
+        # Always present, empty ({"datasets": []}) when no cell-type
+        # dataset covers this gene, for the reason `omics` is. A
+        # profile of cell types, never a contrast: a low or absent
+        # value is not evidence against the gene.
+        "cell_type_expression": _cell_type_expression(cell_types, gene),
+        # The same object the browse row carries -- literally the
+        # same mapping, handed in by the runner -- so a consumer that
+        # filtered on the index and then fetched the bundle reads one
+        # answer rather than two.
+        "independent_datasets": _concordance_for(concordance, gene),
+        # Always present, empty (`EMPTY_GENE_LITERATURE`) when the gene
+        # has no literature file, for the reason `omics` is. Approved
+        # findings only; `pending_approval` counts the rest.
+        "literature": _literature(literature, gene),
+    }
+
+
 def _validity_record(record: ValidityRecord) -> dict[str, Json]:
     """One mirrored classification, JSON-ready.
 
@@ -504,34 +552,15 @@ def build_genes(
                 # Always present, empty when the gene has none, so a consumer
                 # reads one shape rather than guarding for a missing key.
                 "omics": _summaries(omics.get(gene, {})),
-                # Always present, empty when the gene has none -- same rule as
-                # `omics` above. An absent key would make "no study reported
-                # this gene" indistinguishable from "the build dropped it".
-                "burden": burden_payload(burden.get(gene, ())),
-                # Always present, empty when the gene has none, for the reason
-                # `burden` is. A study's own combination of its arms -- never a
-                # pooling across studies -- whose `local_fdr` is not a corrected p.
-                "burden_combined": combined_payload((combined or {}).get(gene, ())),
-                # Always present, empty ({"datasets": []}) when no profile
-                # dataset's mirror covers this gene -- same rule as `omics`
-                # and `burden` above, for the same reason: an absent key
-                # would make "this gene was not covered by that source
-                # matrix" indistinguishable from "the build dropped it".
-                "expression_profile": _expression_profile(profiles, gene),
-                # Always present, empty ({"datasets": []}) when no cell-type
-                # dataset covers this gene, for the reason `omics` is. A
-                # profile of cell types, never a contrast: a low or absent
-                # value is not evidence against the gene.
-                "cell_type_expression": _cell_type_expression(cell_types, gene),
-                # The same object the browse row carries -- literally the
-                # same mapping, handed in by the runner -- so a consumer that
-                # filtered on the index and then fetched the bundle reads one
-                # answer rather than two.
-                "independent_datasets": _concordance_for(concordance, gene),
-                # Always present, empty (`EMPTY_GENE_LITERATURE`) when the gene
-                # has no literature file, for the reason `omics` is. Approved
-                # findings only; `pending_approval` counts the rest.
-                "literature": _literature(literature, gene),
+                **evidence_payload(
+                    gene,
+                    burden=burden,
+                    combined=combined or {},
+                    profiles=profiles,
+                    cell_types=cell_types,
+                    concordance=concordance,
+                    literature=literature,
+                ),
             },
         )
 

@@ -62,6 +62,7 @@ _WORDS: dict[int, str] = dict(
             "ten",
             "eleven",
             "twelve",
+            "thirteen",
         )
     )
 )
@@ -307,12 +308,50 @@ def test_the_documented_manifest_census_is_the_census_the_build_publishes(site: 
     assert f"The other {_WORDS[len(computed)]} keys are computed by the build" in prose
 
     # The mirror-wider-than-the-gate figure: genes the burden mirror holds that
-    # publish no page. It read "59 of its 150" for a mirror of 181 genes.
+    # are not published, and how many of those are candidates and so have a
+    # bundle elsewhere. It read "59 of its 150" for a mirror of 181 genes.
     with (REPO / "mirrors" / "burden.tsv").open() as handle:
         mirrored = {row["gene"] for row in csv.DictReader(handle, delimiter="\t")}
     published = {path.stem.replace("_", ":") for path in (site / "genes").glob("HGNC_*.json")}
     unpublished = len(mirrored - published)
-    assert f"today {unpublished} of its {len(mirrored)} genes publish no page" in prose
+    listed = {path.stem.replace("_", ":") for path in (site / "candidates").glob("HGNC_*.json")}
+    assert listed and not listed & published
+    assert (
+        f"today {unpublished} of its {len(mirrored)} genes are not published, "
+        f"{_WORDS[len(listed & mirrored)]} of them [candidates]"
+    ) in prose
+
+
+def test_the_doc_says_what_a_candidate_file_is_and_shows_a_real_one(site: Path) -> None:
+    """The two candidate files, against the build: the sentence that keeps a consumer from
+    counting a candidate as a gene comes first, and the examples are the build's own."""
+    index = json.loads((site / "candidates" / "index.json").read_text())
+    rows = {row["symbol"]: row for row in index["candidates"]}
+    listed, one = "## `candidates/index.json`", "## `candidates/<slug>.json`"
+    for heading in (listed, one):
+        section = " ".join(_section(heading).split())
+        first = section.removeprefix(heading).strip()
+        assert first.startswith(
+            "**A candidate is not a congenital heart disease gene in this atlas.**"
+        ), heading
+    assert _example(listed) == {"candidates": [rows["PBX1"]], "notice": index["notice"]}
+    bundle = json.loads((site / rows["PBX1"]["bundle"]).read_text())
+    documented = _example(one)
+    assert set(documented) == set(bundle)
+    for key in ("gene", "symbol", "status", "notice", "nomination", "identity"):
+        assert documented[key] == bundle[key], key
+
+    doc = " ".join(DOC.read_text().split())
+    symbols = sorted(rows)
+    assert (
+        f"Today {_WORDS[len(rows)]} genes are listed: {', '.join(symbols[:-1])} and {symbols[-1]}."
+    ) in doc
+    assert "`2.26` added [`candidates/index.json`](#candidatesindexjson)" in doc
+    published = {
+        row["gene"] for row in json.loads((site / "genes/index.json").read_text())["genes"]
+    }
+    registry = sum(1 for _ in (REPO / "mirrors" / "genes.tsv").open()) - 1
+    assert (f"would offer {registry - len(published)} results whose `path` names a bundle") in doc
 
 
 def test_the_contested_example_is_labelled_with_the_payload_it_comes_from(site: Path) -> None:
@@ -1739,17 +1778,17 @@ def test_the_doc_describes_the_literature_section_and_what_publishes_before_appr
 ) -> None:
     """Final review S2, S3, S13, R32, R37: the sentences beside correct output (§4.20, §4.25).
 
-    Held against the build where a build can say it: the methods page has eight
-    `<h2 id>` sections (the doc said six, then seven until `#literature-variants`
-    joined them, plan Task 14), and the gene page's section order and
+    Held against the build where a build can say it: the methods page has nine
+    `<h2 id>` sections (`#candidates` joined them 2026-12-28), and the gene page's section order and
     the literature counts are the build's. The page ended on Literature until
     the owner moved it beside the curated evidence (2026-11-09); expression is
     last again, and the doc says so.
     """
     doc = " ".join(DOC.read_text().split())
     methods = (site / "methods.html").read_text()
-    assert len(re.findall(r'<h2 id="[^"]+"', methods)) == 8
-    assert "It has eight sections, in this order" in doc and "seven sections" not in doc
+    assert len(re.findall(r'<h2 id="[^"]+"', methods)) == 9
+    assert "It has nine sections, in this order" in doc and "eight sections" not in doc
+    assert "- `#candidates` says how a gene enters and leaves the candidate section" in doc
     assert "- `#literature` says how a gene page's Literature section is built" in doc
     assert "- `#literature-variants` says how the variants a finding names are placed" in doc
     # Literature sits with the atlas's own curation, before the mirrored layers

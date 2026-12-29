@@ -38,7 +38,7 @@ extension is corrected rather than copied.) The dead-link sweep in
 it walks each published `path` and checks the file exists, so a record that
 was never emitted breaks no link and leaves the sweep green.
 
-Keyed on `genes` -- the whole 187-gene registry -- it would be worse: 67
+Keyed on `genes` -- the whole 191-gene registry -- it would be worse: 71
 results whose `path` names a bundle no builder wrote (2026-12-28). That direction the
 sweep does catch. `published` is the only population that is right in both.
 
@@ -53,7 +53,12 @@ from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 
 from chd_atlas.build.emit import Emitter, Json
-from chd_atlas.build.paths import PHENOTYPES, PUBLICATIONS, gene_bundle_path
+from chd_atlas.build.paths import (
+    PHENOTYPES,
+    PUBLICATIONS,
+    candidate_bundle_path,
+    gene_bundle_path,
+)
 from chd_atlas.corpus import Corpus
 from chd_atlas.identifiers import HgncId
 
@@ -133,11 +138,44 @@ def _terms(values: Iterable[str]) -> list[str]:
     return list(dict.fromkeys(values))
 
 
+def _gene_record(gene: str, genes: Mapping[str, GeneLabels], *, kind: str, path: str) -> Json:
+    """One gene's search record, published or candidate: the same names under its own kind.
+
+    `path` is built by the caller from an `HgncId`. The NewType is recovered there
+    rather than asserted, exactly as `bundles.py` recovers it: every published
+    gene comes from the `gene` column of `mirrors/clingen_gene_validity.tsv` or
+    `mirrors/gencc_submissions.tsv`, checked against `HGNC_PATTERN` by the
+    table's schema, and every candidate from a field of that type.
+    """
+    labels = genes.get(gene, GeneLabels(symbol=gene))
+    # Filtered rather than published as a term: a null `name` is a bypassed
+    # TBL003 (see `GeneLabels`), and an empty string in `terms` is a term
+    # that every "contains" query matches, so one blank cell would make every
+    # gene it reached a hit for anything a visitor types.
+    name = [labels.name] if labels.name else []
+    return {
+        "kind": kind,
+        "id": gene,
+        "label": labels.symbol,
+        # Retired symbols last, after the aliases. `_terms` keeps the first
+        # occurrence of each string, so a name that is both an alias and a
+        # retired name of this gene is published once, in the alias position --
+        # the same precedence `genes.py` resolves by, so the search index and
+        # the resolver cannot disagree about which tier a string belongs to.
+        "terms": _terms(
+            [labels.symbol, gene, *name, *sorted(labels.aliases), *sorted(labels.prev_symbols)]
+        ),
+        "path": path,
+    }
+
+
 def build_search(
     corpus: Corpus,
     emitter: Emitter,
     genes: Mapping[str, GeneLabels],
     published: Collection[str],
+    *,
+    candidates: Collection[str] = (),
 ) -> None:
     """Emit `search/index.json.gz`, the whole searchable surface in one file.
 
@@ -156,8 +194,8 @@ def build_search(
 
     The approved name is a term and not the label. `mirrors/genes.tsv` requires
     `name` on every row and leaves `aliases` nullable, and measured on the mirror
-    as committed, `name` is non-null in 187/187 rows while `aliases` is null in
-    41 (re-measured 2026-12-28; 185/185 and 41 on 2026-10-25, 154/154 and 38
+    as committed, `name` is non-null in 191/191 rows while `aliases` is null in
+    42 (re-measured 2026-12-28; 185/185 and 41 on 2026-10-25, 154/154 and 38
     before the registry widened):
     the one piece of gene text a reader is guaranteed to be able to search for
     is the one that was not indexed, and the one that was is absent for more
@@ -218,46 +256,16 @@ def build_search(
     # would move every checksum downstream of it. `published_genes` returns a
     # `set`, so that hazard is exactly as live as it was when this line built a
     # set from the assertions.
-    for gene in sorted(published):
-        labels = genes.get(gene, GeneLabels(symbol=gene))
-        # Filtered rather than published as a term: a null `name` is a bypassed
-        # TBL003 (see `GeneLabels`), and an empty string in `terms` is a term
-        # that every "contains" query matches, so one blank cell would make every
-        # gene it reached a hit for anything a visitor types.
-        name = [labels.name] if labels.name else []
-        records.append(
-            {
-                "kind": "gene",
-                "id": gene,
-                "label": labels.symbol,
-                # Retired symbols last, after the aliases. `_terms` keeps the
-                # first occurrence of each string, so a name that is both an
-                # alias and a retired name of this gene is published once, in
-                # the alias position -- the same precedence `genes.py` resolves
-                # by, so the search index and the resolver cannot disagree
-                # about which tier a string belongs to.
-                "terms": _terms(
-                    [
-                        labels.symbol,
-                        gene,
-                        *name,
-                        *sorted(labels.aliases),
-                        *sorted(labels.prev_symbols),
-                    ]
-                ),
-                # The NewType is recovered rather than asserted, exactly as
-                # `bundles.py` recovers it over the same population: `published`
-                # is annotated `Collection[str]`, but every member `build_site`
-                # puts in it comes from the `gene` column of
-                # `mirrors/clingen_gene_validity.tsv`, checked against
-                # `HGNC_PATTERN` by that table's schema, and a TBL failure is an
-                # error the gate refuses on. `gene_bundle_path` requires `HgncId`
-                # so that only HGNC ids can name a file under `genes/`, where a
-                # `ContrastId` would slug to a name that collides with one on a
-                # case-insensitive filesystem.
-                "path": gene_bundle_path(HgncId(gene)),
-            }
-        )
+    records.extend(
+        _gene_record(gene, genes, kind="gene", path=gene_bundle_path(HgncId(gene)))
+        for gene in sorted(published)
+    )
+    # A kind of its own, so a client that lists `gene` hits never shows a
+    # candidate as a published gene.
+    records.extend(
+        _gene_record(gene, genes, kind="candidate_gene", path=candidate_bundle_path(HgncId(gene)))
+        for gene in sorted(candidates)
+    )
 
     # These two follow their corpus order, which is one YAML file's line order
     # and so is already stable between two builds of one commit — unlike the gene

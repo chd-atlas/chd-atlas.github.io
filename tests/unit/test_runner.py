@@ -972,8 +972,8 @@ def test_an_unreadable_gene_registry_does_not_multiply_by_the_burden_mirror(
     begun (measured on a copy): the failure R13 exists to report from
     validate. Now one GEN004, and the build refuses before writing anything.
 
-    **And one GEN006** (feeds phase 2): the scope and the validity mirrors
-    still derive 187 genes, and the file lists none of them. One issue naming
+    **And one GEN006** (feeds phase 2): the scope, the nominations and the validity
+    mirrors still derive 191 genes, and the file lists none of them. One issue naming
     the cause, like GEN004, not one per gene.
     """
     root = _real_repo(tmp_path / "repo")
@@ -998,7 +998,7 @@ def test_an_unreadable_gene_registry_does_not_multiply_by_the_burden_mirror(
 
     assert [issue.code for issue in errors] == ["GEN004", "GEN006"]
     assert "the gene registry holds no gene rows" in errors[0].message
-    assert "lacks 187 genes" in errors[1].message
+    assert "lacks 191 genes" in errors[1].message
     out = tmp_path / "dist"
     with pytest.raises(BuildRefused, match="GEN004"):
         build_site(root, out)
@@ -1734,8 +1734,8 @@ def test_a_registry_missing_an_in_scope_gene_is_an_error(tmp_path: Path) -> None
         (
             Severity.ERROR,
             "mirrors/genes.tsv",
-            "mirrors/genes.tsv lacks 1 gene the registry derives from curation/chd_scope.yaml "
-            "and the validity mirrors: HGNC:9644" + _GEN006_TAIL,
+            "mirrors/genes.tsv lacks 1 gene the registry derives from curation/chd_scope.yaml, "
+            "curation/candidate_genes.yaml and the validity mirrors: HGNC:9644" + _GEN006_TAIL,
         )
     ]
     assert report.ok is False
@@ -1758,10 +1758,10 @@ def test_a_registry_missing_an_in_scope_gene_is_an_error(tmp_path: Path) -> None
     (issue,) = validate_registry_is_current(frozenset([*ids, "HGNC:9644"]), present)
     assert "HGNC:24" not in issue.message
     assert issue.message == (
-        "mirrors/genes.tsv lacks 12 genes the registry derives from curation/chd_scope.yaml "
-        "and the validity mirrors (first 10 of 12): HGNC:10004, HGNC:1152, HGNC:11592, "
-        "HGNC:11604, HGNC:12776, HGNC:143, HGNC:15802, HGNC:2697, HGNC:3239, HGNC:4179"
-        + _GEN006_TAIL
+        "mirrors/genes.tsv lacks 12 genes the registry derives from curation/chd_scope.yaml, "
+        "curation/candidate_genes.yaml and the validity mirrors (first 10 of 12): "
+        "HGNC:10004, HGNC:1152, HGNC:11592, HGNC:11604, HGNC:12776, "
+        "HGNC:143, HGNC:15802, HGNC:2697, HGNC:3239, HGNC:4179" + _GEN006_TAIL
     )
     assert validate_registry_is_current(frozenset(ids), pl.DataFrame({"symbol": ["X"]})) == []
 
@@ -2075,3 +2075,47 @@ def test_the_files_man005_names_the_file_not_the_mirrors(tmp_path: Path) -> None
         ("MAN000", "curation/literature/TBX5.yaml"),
         ("MAN005", "curation/literature/TBX5.yaml"),
     ]
+
+
+def _nominate(root: Path, gene: str, symbol: str) -> None:
+    (root / "curation" / "candidate_genes.yaml").write_text(
+        "candidates:\n"
+        f"  - gene: {gene}\n"
+        f"    symbol: {symbol}\n"
+        "    nominated_by: PMID:42230622\n"
+        "    reason: a test nomination\n"
+        "    nominated_on: 2026-12-28\n"
+    )
+
+
+def test_a_candidate_has_a_page_so_its_literature_is_not_reported_as_unreachable(
+    tmp_path: Path,
+) -> None:
+    """RXRA is in the registry and outside the gate; the LIT013 row above is its control."""
+    root = _literature_repo(tmp_path, gene="HGNC:10477", stem="RXRA")
+    _nominate(root, "HGNC:10477", "RXRA")
+    assert "LIT013" not in _codes_of(root)
+
+
+def test_the_repository_validator_reaches_the_nomination_checks(tmp_path: Path) -> None:
+    """One gene per rule, through `validate_repository`: unknown, misnamed, admitted."""
+    root = _real_repo(tmp_path)
+    _nominate(root, "HGNC:99999999", "NOSUCH")
+    unknown = validate_repository(root)
+    assert "HGNC:99999999" in next(i.message for i in unknown.issues if i.code == "GEN006")
+    _nominate(root, "HGNC:10477", "NOTRXRA")
+    assert "CND001" in _codes_of(root)
+    _nominate(root, "HGNC:11604", "TBX5")
+    admitted = validate_repository(root)
+    assert admitted.ok
+    assert [i.code for i in admitted.issues if i.code.startswith("CND")] == ["CND003"]
+
+
+def test_a_nomination_does_not_revive_lit013_when_the_gate_degrades(tmp_path: Path) -> None:
+    """An empty gate skips LIT013; one nominated gene must not make it a population of one."""
+    root = _literature_repo(tmp_path)
+    _nominate(root, "HGNC:10477", "RXRA")
+    for name in ("clingen_gene_validity.tsv", "gencc_submissions.tsv"):
+        path = root / "mirrors" / name
+        path.write_text(path.read_text().splitlines()[0] + "\n")
+    assert "LIT013" not in _codes_of(root)

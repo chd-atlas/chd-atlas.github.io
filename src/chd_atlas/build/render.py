@@ -1368,6 +1368,7 @@ def document(*, title: str, root: str, body: str, script: str = "", style: str =
     nav = (
         f'<nav><a href="{home}index.html">CHD Atlas</a> &middot; '
         f'<a href="{home}genes/index.html">Genes</a> &middot; '
+        f'<a href="{home}candidates/index.html">Candidate genes</a> &middot; '
         f'<a href="{home}methods.html">How to read this atlas</a></nav>'
     )
     notice = f'<div class="notice" role="note"><p>{RESEARCH_USE_NOTICE}</p></div>'

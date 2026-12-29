@@ -81,11 +81,12 @@ def test_an_ingested_package_exits_0_and_names_everything_it_did_not_write(
 ) -> None:
     """The absent-genes line states the slice and the registry, never a cause.
 
-    The committed Farah shard lacks 6 of the 187 registry genes: POPDC1, CRIPTO,
-    CIROZ and CIROP (measured 2026-11-10 against 185), and PLAGL1 and KAT6B, which
-    entered the registry on 2026-11-14 and 2026-12-28, after the slice was cut. CRIPTO at least is a
+    The committed Farah shard lacks 10 of the 191 registry genes: POPDC1, CRIPTO,
+    CIROZ and CIROP (measured 2026-11-10 against 185), and PLAGL1, KAT6B and the four
+    candidate genes, which entered the registry on 2026-11-14 and 2026-12-28, after
+    the slice was cut. CRIPTO at least is a
     symbol gap (the source names it TDGF1), not a registry that grew after the
-    slice was cut; PLAGL1 and KAT6B are the opposite case.
+    slice was cut; the later six are the opposite case.
     The ingest itself is `test_ingest_apply`'s (on the real corpus); this pins
     what the command prints of its result.
     """

@@ -169,7 +169,9 @@ def validate_identity_ids(
     published: Iterable[str],
     location: str,
 ) -> list[ValidationIssue]:
-    """GEN004: every published gene's identity ids, by the rule the build refuses a page on.
+    """GEN004: the identity ids of every gene with a page, by the rule the build refuses one on.
+
+    `published` is the published genes and the candidates, whose pages carry the same links.
 
     Owner decision 2026-10-26 (R13). `build/identity.py::external_links`
     refuses a published gene whose Ensembl or NCBI Gene id is missing or
@@ -225,7 +227,7 @@ def validate_identity_ids(
                     severity=Severity.ERROR,
                     location=location,
                     message=(
-                        f"{gene} is published and its gene page links gnomAD and ClinVar by "
+                        f"{gene} has a page on the site, which links gnomAD and ClinVar by "
                         f"these ids: {'; '.join(problems)}; the build refuses such a page"
                     ),
                 )
@@ -305,8 +307,8 @@ def validate_registry_is_current(
 ) -> list[ValidationIssue]:
     """GEN006: every gene of the derived registry has a row in `mirrors/genes.tsv`.
 
-    `derived` is `registry.derive_registry` over the scope and the two validity
-    mirrors: the genes `chd-atlas ingest hgnc` writes. A gene it holds that the
+    `derived` is `registry.derive_registry` over the scope, the nominations and the two
+    validity mirrors: the genes `chd-atlas ingest hgnc` writes. A gene it holds that the
     file lacks has no symbol, identity ids or UniProt accession in the atlas,
     and an ingest filtered to the file drops its rows as outside the registry.
     A scope or validity-mirror change after the last HGNC ingest leaves the
@@ -333,7 +335,8 @@ def validate_registry_is_current(
             location="mirrors/genes.tsv",
             message=(
                 f"mirrors/genes.tsv lacks {len(missing)} {noun} the registry derives from "
-                f"curation/chd_scope.yaml and the validity mirrors{more}: {shown}; "
+                "curation/chd_scope.yaml, curation/candidate_genes.yaml and the validity "
+                f"mirrors{more}: {shown}; "
                 "re-ingest hgnc or run `chd-atlas ingest --all`, or, when a ClinGen or "
                 "GenCC package moved it, `chd-atlas ingest --all --repin <id>=<dir>`; if "
                 "the pinned HGNC package lacks the gene, pin a newer HGNC release"

@@ -22,6 +22,9 @@ here, and "this page" here names a page with no gene on it.
   (`render.GRADE_GLOSS`), which stay verbatim on purpose because a gene page's
   card glosses its headline grade from the same constant, and one rung must not
   be glossed two ways.
+* `#candidates` was written new (2026-12-28): what puts a gene in the candidate
+  section and what takes it out, read off `chd_atlas.candidates` and
+  `models.candidates`, whose studies it prints.
 * `#validity` was written new (2026-10-26). Its gene-page sentences did not
   leave: the ClinGen-copy notice stays on the page (P5), and the table's intro
   keeps a short form of its scope. The section states in full what those
@@ -92,6 +95,7 @@ from chd_atlas.build.render import (
     review_status_label,
     review_status_note,
 )
+from chd_atlas.models.candidates import NOMINATING_STUDIES
 from chd_atlas.models.cohort import Cohort
 from chd_atlas.models.review import ReviewStatus
 
@@ -887,11 +891,43 @@ _EXPRESSION: Final = (
 _INTRO: Final = (
     "<h1>How to read this atlas</h1>"
     "<p>What every gene page assumes, written once: which genes are here and what each "
-    "classification means, how the validity records are listed, what the atlas's own "
-    "curated evidence is, how to read the rare-variant results, every sample collection "
-    "the rare-variant results name, how to read the developmental expression "
-    "figures, and what the literature section of a gene page records.</p>"
+    "classification means, what a candidate gene is, how the validity records are listed, what "
+    "the atlas's own curated evidence is, how to read the rare-variant results, every sample "
+    "collection the rare-variant results name, how to read the developmental expression figures, "
+    "and what the literature section of a gene page records.</p>"
 )
+
+
+def _candidates() -> str:
+    """How a gene enters and leaves the candidate section (`models.candidates`).
+
+    The studies are read off `NOMINATING_STUDIES`, so this cannot name fewer or
+    more than the loader accepts.
+    """
+    studies = ", ".join(
+        f'<a href="https://pubmed.ncbi.nlm.nih.gov/{study.removeprefix("PMID:")}/">'
+        f"{html.escape(study)}</a>"
+        for study in sorted(NOMINATING_STUDIES)
+    )
+    return (
+        '<h2 id="candidates">Candidate genes</h2>'
+        '<p>The <a href="candidates/index.html">candidate genes</a> are genes that a study '
+        "suggests for congenital heart disease and that the rule above does not admit. They are "
+        "kept apart from the published genes: they have their own pages and files, and no count "
+        "of published genes includes them.</p>"
+        "<p><strong>Entering.</strong> A curator nominates the gene, with a reason, from a study "
+        f"this atlas accepts as a source of candidates. At present that is {studies}. A page "
+        "marks a study by an author of this atlas. A statistical result does not nominate a gene "
+        "by itself.</p>"
+        "<p><strong>Leaving.</strong> A candidate becomes a published gene when ClinGen or GenCC "
+        "supports it under the rule above, and only then. No finding recorded here can move "
+        "it.</p>"
+        "<p><strong>Reading a page.</strong> It collects evidence for and against, and the atlas "
+        "draws no conclusion from it: only an expert panel can say whether an association is "
+        "established. The findings, rare-variant results and expression are read exactly as on a "
+        "gene page. Where ClinGen or GenCC has assessed the gene for another disease, that "
+        "classification is about the other disease.</p>"
+    )
 
 
 def build_methods(emitter: Emitter, *, cohorts: Mapping[str, Cohort]) -> None:
@@ -904,6 +940,7 @@ def build_methods(emitter: Emitter, *, cohorts: Mapping[str, Cohort]) -> None:
         '<h2 id="scope">Which genes are here, and what a classification means</h2>'
         + SCOPE_RULE
         + grade_key()
+        + _candidates()
         + _VALIDITY
         + _CURATED_EVIDENCE
         + _RARE_VARIANTS

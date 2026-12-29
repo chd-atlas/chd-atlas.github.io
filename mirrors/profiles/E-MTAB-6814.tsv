@@ -1189,6 +1189,125 @@ E-MTAB-6814	HGNC:1078	testis	infant	34.0	tpm	28.0	56.0	3
 E-MTAB-6814	HGNC:1078	testis	middle adult	11.0	tpm			1
 E-MTAB-6814	HGNC:1078	testis	toddler	49.0	tpm			1
 E-MTAB-6814	HGNC:1078	testis	young adult	7.0	tpm	7.0	10.0	4
+E-MTAB-6814	HGNC:10854	forebrain	10 week post conception	0.1	tpm			1
+E-MTAB-6814	HGNC:10854	forebrain	11 week post conception	0.4	tpm	0.1	2.0	4
+E-MTAB-6814	HGNC:10854	forebrain	12 week post conception	0.1	tpm			1
+E-MTAB-6814	HGNC:10854	forebrain	13 week post conception	0.0	tpm	0.0	0.6	3
+E-MTAB-6814	HGNC:10854	forebrain	16 week post conception	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	18 week post conception	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	forebrain	19 week post conception	0.0	tpm	0.0	0.0	5
+E-MTAB-6814	HGNC:10854	forebrain	4 week post conception	7.0	tpm	5.0	8.0	3
+E-MTAB-6814	HGNC:10854	forebrain	5 week post conception	7.0	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	7 week post conception	30.0	tpm	26.0	203.0	3
+E-MTAB-6814	HGNC:10854	forebrain	8 week post conception	10.0	tpm	2.0	49.0	4
+E-MTAB-6814	HGNC:10854	forebrain	9 week post conception	0.4	tpm	0.2	104.0	3
+E-MTAB-6814	HGNC:10854	forebrain	adolescent	0.0	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:10854	forebrain	elderly	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	infant	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	middle adult	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	neonate	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	forebrain	school age child	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	forebrain	toddler	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	forebrain	young adult	0.1	tpm	0.0	0.1	5
+E-MTAB-6814	HGNC:10854	heart	10 week post conception	2.0	tpm	1.0	4.0	4
+E-MTAB-6814	HGNC:10854	heart	11 week post conception	5.0	tpm	4.0	6.0	4
+E-MTAB-6814	HGNC:10854	heart	12 week post conception	2.0	tpm			2
+E-MTAB-6814	HGNC:10854	heart	13 week post conception	1.0	tpm	0.6	2.0	4
+E-MTAB-6814	HGNC:10854	heart	16 week post conception	15.0	tpm	11.0	71.0	3
+E-MTAB-6814	HGNC:10854	heart	18 week post conception	2.0	tpm			1
+E-MTAB-6814	HGNC:10854	heart	19 week post conception	0.3	tpm	0.2	1.0	3
+E-MTAB-6814	HGNC:10854	heart	4 week post conception	10.0	tpm			2
+E-MTAB-6814	HGNC:10854	heart	5 week post conception	10.0	tpm			2
+E-MTAB-6814	HGNC:10854	heart	6 week post conception	37.0	tpm			2
+E-MTAB-6814	HGNC:10854	heart	7 week post conception	19.0	tpm	18.0	22.0	3
+E-MTAB-6814	HGNC:10854	heart	8 week post conception	18.0	tpm	3.0	21.0	5
+E-MTAB-6814	HGNC:10854	heart	9 week post conception	29.0	tpm	21.0	32.0	3
+E-MTAB-6814	HGNC:10854	heart	adolescent	0.2	tpm			1
+E-MTAB-6814	HGNC:10854	heart	infant	0.2	tpm	0.0	0.4	4
+E-MTAB-6814	HGNC:10854	heart	middle adult	0.7	tpm			1
+E-MTAB-6814	HGNC:10854	heart	neonate	0.4	tpm	0.2	1.0	3
+E-MTAB-6814	HGNC:10854	heart	toddler	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	heart	young adult	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	hindbrain	10 week post conception	10.0	tpm			2
+E-MTAB-6814	HGNC:10854	hindbrain	11 week post conception	7.0	tpm	5.0	18.0	4
+E-MTAB-6814	HGNC:10854	hindbrain	12 week post conception	9.0	tpm	5.0	11.0	3
+E-MTAB-6814	HGNC:10854	hindbrain	13 week post conception	0.6	tpm	0.4	4.0	3
+E-MTAB-6814	HGNC:10854	hindbrain	16 week post conception	1.0	tpm	0.8	1.0	3
+E-MTAB-6814	HGNC:10854	hindbrain	4 week post conception	11.0	tpm	7.0	14.0	3
+E-MTAB-6814	HGNC:10854	hindbrain	5 week post conception	29.0	tpm			2
+E-MTAB-6814	HGNC:10854	hindbrain	6 week post conception	57.0	tpm	51.0	78.0	4
+E-MTAB-6814	HGNC:10854	hindbrain	7 week post conception	54.0	tpm	37.0	61.0	3
+E-MTAB-6814	HGNC:10854	hindbrain	8 week post conception	24.0	tpm	6.0	44.0	4
+E-MTAB-6814	HGNC:10854	hindbrain	9 week post conception	23.0	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	10 week post conception	0.1	tpm	0.1	0.2	3
+E-MTAB-6814	HGNC:10854	kidney	11 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	12 week post conception	6.0	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	13 week post conception	0.1	tpm	0.0	0.3	3
+E-MTAB-6814	HGNC:10854	kidney	16 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	kidney	18 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	kidney	19 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	kidney	4 week post conception	0.2	tpm			1
+E-MTAB-6814	HGNC:10854	kidney	5 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	6 week post conception	0.6	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	7 week post conception	0.5	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	8 week post conception	0.5	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	9 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	kidney	infant	0.0	tpm	0.0	0.0	4
+E-MTAB-6814	HGNC:10854	kidney	neonate	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	kidney	school age child	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	kidney	toddler	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	liver	10 week post conception	0.0	tpm	0.0	0.0	4
+E-MTAB-6814	HGNC:10854	liver	11 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	liver	12 week post conception	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	13 week post conception	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	16 week post conception	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	liver	18 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	liver	19 week post conception	0.0	tpm	0.0	0.0	4
+E-MTAB-6814	HGNC:10854	liver	4 week post conception	1.0	tpm	0.6	5.0	4
+E-MTAB-6814	HGNC:10854	liver	5 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	liver	6 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:10854	liver	7 week post conception	0.1	tpm	0.1	0.1	4
+E-MTAB-6814	HGNC:10854	liver	8 week post conception	0.1	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:10854	liver	9 week post conception	0.1	tpm	0.1	0.2	3
+E-MTAB-6814	HGNC:10854	liver	adolescent	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	elderly	0.0	tpm			2
+E-MTAB-6814	HGNC:10854	liver	infant	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	liver	middle adult	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	neonate	0.3	tpm			2
+E-MTAB-6814	HGNC:10854	liver	school age child	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	toddler	0.0	tpm			1
+E-MTAB-6814	HGNC:10854	liver	young adult	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:10854	ovary	10 week post conception	0.9	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	11 week post conception	0.6	tpm			1
+E-MTAB-6814	HGNC:10854	ovary	12 week post conception	0.3	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	13 week post conception	0.7	tpm			1
+E-MTAB-6814	HGNC:10854	ovary	16 week post conception	3.0	tpm			1
+E-MTAB-6814	HGNC:10854	ovary	18 week post conception	4.0	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	4 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	5 week post conception	2.0	tpm			1
+E-MTAB-6814	HGNC:10854	ovary	6 week post conception	0.9	tpm			1
+E-MTAB-6814	HGNC:10854	ovary	7 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	8 week post conception	2.0	tpm			2
+E-MTAB-6814	HGNC:10854	ovary	9 week post conception	0.1	tpm			1
+E-MTAB-6814	HGNC:10854	testis	10 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	testis	11 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:10854	testis	12 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:10854	testis	13 week post conception	0.3	tpm	0.3	0.4	3
+E-MTAB-6814	HGNC:10854	testis	16 week post conception	0.5	tpm	0.3	0.9	3
+E-MTAB-6814	HGNC:10854	testis	18 week post conception	0.1	tpm			1
+E-MTAB-6814	HGNC:10854	testis	19 week post conception	1.0	tpm			1
+E-MTAB-6814	HGNC:10854	testis	4 week post conception	0.5	tpm			1
+E-MTAB-6814	HGNC:10854	testis	5 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:10854	testis	6 week post conception	2.0	tpm			2
+E-MTAB-6814	HGNC:10854	testis	7 week post conception	0.5	tpm	0.3	0.6	3
+E-MTAB-6814	HGNC:10854	testis	8 week post conception	0.2	tpm	0.1	0.2	3
+E-MTAB-6814	HGNC:10854	testis	9 week post conception	0.6	tpm			2
+E-MTAB-6814	HGNC:10854	testis	adolescent	3.0	tpm	2.0	5.0	4
+E-MTAB-6814	HGNC:10854	testis	elderly	7.0	tpm			1
+E-MTAB-6814	HGNC:10854	testis	infant	0.8	tpm	0.4	1.0	3
+E-MTAB-6814	HGNC:10854	testis	middle adult	8.0	tpm			1
+E-MTAB-6814	HGNC:10854	testis	toddler	0.1	tpm			1
+E-MTAB-6814	HGNC:10854	testis	young adult	8.0	tpm	6.0	10.0	4
 E-MTAB-6814	HGNC:1097	forebrain	10 week post conception	19.0	tpm			1
 E-MTAB-6814	HGNC:1097	forebrain	11 week post conception	11.0	tpm	10.0	12.0	4
 E-MTAB-6814	HGNC:1097	forebrain	12 week post conception	25.0	tpm			1
@@ -9400,6 +9519,125 @@ E-MTAB-6814	HGNC:2469	testis	infant	132.0	tpm	79.0	353.0	3
 E-MTAB-6814	HGNC:2469	testis	middle adult	16.0	tpm			1
 E-MTAB-6814	HGNC:2469	testis	toddler	148.0	tpm			1
 E-MTAB-6814	HGNC:2469	testis	young adult	18.0	tpm	16.0	21.0	4
+E-MTAB-6814	HGNC:24713	forebrain	10 week post conception	96.0	tpm			1
+E-MTAB-6814	HGNC:24713	forebrain	11 week post conception	105.0	tpm	103.0	107.0	4
+E-MTAB-6814	HGNC:24713	forebrain	12 week post conception	96.0	tpm			1
+E-MTAB-6814	HGNC:24713	forebrain	13 week post conception	79.0	tpm	79.0	87.0	3
+E-MTAB-6814	HGNC:24713	forebrain	16 week post conception	97.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	18 week post conception	79.0	tpm			1
+E-MTAB-6814	HGNC:24713	forebrain	19 week post conception	73.0	tpm	70.0	83.0	5
+E-MTAB-6814	HGNC:24713	forebrain	4 week post conception	103.0	tpm	94.0	105.0	3
+E-MTAB-6814	HGNC:24713	forebrain	5 week post conception	108.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	7 week post conception	105.0	tpm	104.0	111.0	3
+E-MTAB-6814	HGNC:24713	forebrain	8 week post conception	98.0	tpm	92.0	102.0	4
+E-MTAB-6814	HGNC:24713	forebrain	9 week post conception	100.0	tpm	97.0	105.0	3
+E-MTAB-6814	HGNC:24713	forebrain	adolescent	29.0	tpm	24.0	33.0	4
+E-MTAB-6814	HGNC:24713	forebrain	elderly	33.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	infant	28.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	middle adult	36.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	neonate	52.0	tpm	44.0	54.0	3
+E-MTAB-6814	HGNC:24713	forebrain	school age child	29.0	tpm			2
+E-MTAB-6814	HGNC:24713	forebrain	toddler	22.0	tpm	20.0	24.0	3
+E-MTAB-6814	HGNC:24713	forebrain	young adult	34.0	tpm	32.0	34.0	5
+E-MTAB-6814	HGNC:24713	heart	10 week post conception	45.0	tpm	39.0	50.0	4
+E-MTAB-6814	HGNC:24713	heart	11 week post conception	48.0	tpm	47.0	48.0	4
+E-MTAB-6814	HGNC:24713	heart	12 week post conception	31.0	tpm			2
+E-MTAB-6814	HGNC:24713	heart	13 week post conception	42.0	tpm	41.0	44.0	4
+E-MTAB-6814	HGNC:24713	heart	16 week post conception	41.0	tpm	40.0	45.0	3
+E-MTAB-6814	HGNC:24713	heart	18 week post conception	39.0	tpm			1
+E-MTAB-6814	HGNC:24713	heart	19 week post conception	29.0	tpm	26.0	30.0	3
+E-MTAB-6814	HGNC:24713	heart	4 week post conception	62.0	tpm			2
+E-MTAB-6814	HGNC:24713	heart	5 week post conception	70.0	tpm			2
+E-MTAB-6814	HGNC:24713	heart	6 week post conception	65.0	tpm			2
+E-MTAB-6814	HGNC:24713	heart	7 week post conception	57.0	tpm	55.0	57.0	3
+E-MTAB-6814	HGNC:24713	heart	8 week post conception	53.0	tpm	45.0	57.0	5
+E-MTAB-6814	HGNC:24713	heart	9 week post conception	51.0	tpm	50.0	53.0	3
+E-MTAB-6814	HGNC:24713	heart	adolescent	7.0	tpm			1
+E-MTAB-6814	HGNC:24713	heart	infant	16.0	tpm	13.0	18.0	4
+E-MTAB-6814	HGNC:24713	heart	middle adult	10.0	tpm			1
+E-MTAB-6814	HGNC:24713	heart	neonate	20.0	tpm	19.0	21.0	3
+E-MTAB-6814	HGNC:24713	heart	toddler	12.0	tpm			2
+E-MTAB-6814	HGNC:24713	heart	young adult	8.0	tpm			1
+E-MTAB-6814	HGNC:24713	hindbrain	10 week post conception	69.0	tpm			2
+E-MTAB-6814	HGNC:24713	hindbrain	11 week post conception	79.0	tpm	74.0	87.0	4
+E-MTAB-6814	HGNC:24713	hindbrain	12 week post conception	79.0	tpm	76.0	84.0	3
+E-MTAB-6814	HGNC:24713	hindbrain	13 week post conception	62.0	tpm	59.0	67.0	3
+E-MTAB-6814	HGNC:24713	hindbrain	16 week post conception	59.0	tpm	59.0	63.0	3
+E-MTAB-6814	HGNC:24713	hindbrain	4 week post conception	95.0	tpm	93.0	102.0	3
+E-MTAB-6814	HGNC:24713	hindbrain	5 week post conception	102.0	tpm			2
+E-MTAB-6814	HGNC:24713	hindbrain	6 week post conception	99.0	tpm	96.0	103.0	4
+E-MTAB-6814	HGNC:24713	hindbrain	7 week post conception	93.0	tpm	93.0	97.0	3
+E-MTAB-6814	HGNC:24713	hindbrain	8 week post conception	99.0	tpm	93.0	105.0	4
+E-MTAB-6814	HGNC:24713	hindbrain	9 week post conception	101.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	10 week post conception	87.0	tpm	86.0	89.0	3
+E-MTAB-6814	HGNC:24713	kidney	11 week post conception	80.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	12 week post conception	72.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	13 week post conception	76.0	tpm	66.0	76.0	3
+E-MTAB-6814	HGNC:24713	kidney	16 week post conception	72.0	tpm	60.0	75.0	3
+E-MTAB-6814	HGNC:24713	kidney	18 week post conception	73.0	tpm	63.0	75.0	3
+E-MTAB-6814	HGNC:24713	kidney	19 week post conception	65.0	tpm	56.0	67.0	3
+E-MTAB-6814	HGNC:24713	kidney	4 week post conception	97.0	tpm			1
+E-MTAB-6814	HGNC:24713	kidney	5 week post conception	96.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	6 week post conception	97.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	7 week post conception	95.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	8 week post conception	89.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	9 week post conception	75.0	tpm			2
+E-MTAB-6814	HGNC:24713	kidney	infant	22.0	tpm	21.0	23.0	4
+E-MTAB-6814	HGNC:24713	kidney	neonate	41.0	tpm	39.0	41.0	3
+E-MTAB-6814	HGNC:24713	kidney	school age child	7.0	tpm			1
+E-MTAB-6814	HGNC:24713	kidney	toddler	25.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	10 week post conception	29.0	tpm	29.0	31.0	4
+E-MTAB-6814	HGNC:24713	liver	11 week post conception	28.0	tpm	27.0	30.0	3
+E-MTAB-6814	HGNC:24713	liver	12 week post conception	41.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	13 week post conception	33.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	16 week post conception	37.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	18 week post conception	36.0	tpm	35.0	38.0	3
+E-MTAB-6814	HGNC:24713	liver	19 week post conception	30.0	tpm	29.0	30.0	4
+E-MTAB-6814	HGNC:24713	liver	4 week post conception	59.0	tpm	56.0	61.0	4
+E-MTAB-6814	HGNC:24713	liver	5 week post conception	29.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	6 week post conception	28.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	7 week post conception	40.0	tpm	38.0	41.0	4
+E-MTAB-6814	HGNC:24713	liver	8 week post conception	37.0	tpm	35.0	37.0	4
+E-MTAB-6814	HGNC:24713	liver	9 week post conception	30.0	tpm	27.0	34.0	3
+E-MTAB-6814	HGNC:24713	liver	adolescent	7.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	elderly	8.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	infant	9.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	middle adult	13.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	neonate	17.0	tpm			2
+E-MTAB-6814	HGNC:24713	liver	school age child	11.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	toddler	13.0	tpm			1
+E-MTAB-6814	HGNC:24713	liver	young adult	12.0	tpm	11.0	12.0	3
+E-MTAB-6814	HGNC:24713	ovary	10 week post conception	97.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	11 week post conception	111.0	tpm			1
+E-MTAB-6814	HGNC:24713	ovary	12 week post conception	101.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	13 week post conception	98.0	tpm			1
+E-MTAB-6814	HGNC:24713	ovary	16 week post conception	101.0	tpm			1
+E-MTAB-6814	HGNC:24713	ovary	18 week post conception	133.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	4 week post conception	98.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	5 week post conception	93.0	tpm			1
+E-MTAB-6814	HGNC:24713	ovary	6 week post conception	85.0	tpm			1
+E-MTAB-6814	HGNC:24713	ovary	7 week post conception	97.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	8 week post conception	88.0	tpm			2
+E-MTAB-6814	HGNC:24713	ovary	9 week post conception	94.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	10 week post conception	66.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	11 week post conception	76.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	12 week post conception	80.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	13 week post conception	78.0	tpm	77.0	86.0	3
+E-MTAB-6814	HGNC:24713	testis	16 week post conception	72.0	tpm	70.0	81.0	3
+E-MTAB-6814	HGNC:24713	testis	18 week post conception	68.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	19 week post conception	59.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	4 week post conception	85.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	5 week post conception	97.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	6 week post conception	99.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	7 week post conception	96.0	tpm	94.0	98.0	3
+E-MTAB-6814	HGNC:24713	testis	8 week post conception	71.0	tpm	69.0	80.0	3
+E-MTAB-6814	HGNC:24713	testis	9 week post conception	81.0	tpm			2
+E-MTAB-6814	HGNC:24713	testis	adolescent	63.0	tpm	62.0	70.0	4
+E-MTAB-6814	HGNC:24713	testis	elderly	69.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	infant	69.0	tpm	61.0	72.0	3
+E-MTAB-6814	HGNC:24713	testis	middle adult	122.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	toddler	51.0	tpm			1
+E-MTAB-6814	HGNC:24713	testis	young adult	75.0	tpm	73.0	80.0	4
 E-MTAB-6814	HGNC:2488	forebrain	10 week post conception	0.1	tpm			1
 E-MTAB-6814	HGNC:2488	forebrain	11 week post conception	0.0	tpm	0.0	0.0	4
 E-MTAB-6814	HGNC:2488	forebrain	12 week post conception	0.0	tpm			1
@@ -14279,6 +14517,125 @@ E-MTAB-6814	HGNC:4317	testis	infant	15.0	tpm	13.0	25.0	3
 E-MTAB-6814	HGNC:4317	testis	middle adult	6.0	tpm			1
 E-MTAB-6814	HGNC:4317	testis	toddler	20.0	tpm			1
 E-MTAB-6814	HGNC:4317	testis	young adult	7.0	tpm	6.0	7.0	4
+E-MTAB-6814	HGNC:4532	forebrain	10 week post conception	0.9	tpm			1
+E-MTAB-6814	HGNC:4532	forebrain	11 week post conception	0.8	tpm	0.6	1.0	4
+E-MTAB-6814	HGNC:4532	forebrain	12 week post conception	1.0	tpm			1
+E-MTAB-6814	HGNC:4532	forebrain	13 week post conception	0.5	tpm	0.3	0.8	3
+E-MTAB-6814	HGNC:4532	forebrain	16 week post conception	0.4	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	18 week post conception	0.3	tpm			1
+E-MTAB-6814	HGNC:4532	forebrain	19 week post conception	0.6	tpm	0.6	0.9	5
+E-MTAB-6814	HGNC:4532	forebrain	4 week post conception	0.3	tpm	0.3	0.4	3
+E-MTAB-6814	HGNC:4532	forebrain	5 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	7 week post conception	0.2	tpm	0.1	0.7	3
+E-MTAB-6814	HGNC:4532	forebrain	8 week post conception	0.3	tpm	0.3	0.5	4
+E-MTAB-6814	HGNC:4532	forebrain	9 week post conception	1.0	tpm	0.5	1.0	3
+E-MTAB-6814	HGNC:4532	forebrain	adolescent	0.2	tpm	0.1	0.2	4
+E-MTAB-6814	HGNC:4532	forebrain	elderly	0.2	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	infant	0.5	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	middle adult	0.1	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	neonate	0.1	tpm	0.1	0.2	3
+E-MTAB-6814	HGNC:4532	forebrain	school age child	0.1	tpm			2
+E-MTAB-6814	HGNC:4532	forebrain	toddler	0.3	tpm	0.2	0.4	3
+E-MTAB-6814	HGNC:4532	forebrain	young adult	0.2	tpm	0.1	0.2	5
+E-MTAB-6814	HGNC:4532	heart	10 week post conception	0.1	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:4532	heart	11 week post conception	0.1	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:4532	heart	12 week post conception	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	heart	13 week post conception	0.2	tpm	0.1	0.3	4
+E-MTAB-6814	HGNC:4532	heart	16 week post conception	0.3	tpm	0.2	0.7	3
+E-MTAB-6814	HGNC:4532	heart	18 week post conception	0.1	tpm			1
+E-MTAB-6814	HGNC:4532	heart	19 week post conception	0.1	tpm	0.1	0.1	3
+E-MTAB-6814	HGNC:4532	heart	4 week post conception	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	heart	5 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:4532	heart	6 week post conception	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	heart	7 week post conception	0.0	tpm	0.0	0.1	3
+E-MTAB-6814	HGNC:4532	heart	8 week post conception	0.0	tpm	0.0	0.0	5
+E-MTAB-6814	HGNC:4532	heart	9 week post conception	0.1	tpm	0.0	0.2	3
+E-MTAB-6814	HGNC:4532	heart	adolescent	0.1	tpm			1
+E-MTAB-6814	HGNC:4532	heart	infant	0.0	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:4532	heart	middle adult	0.2	tpm			1
+E-MTAB-6814	HGNC:4532	heart	neonate	0.1	tpm	0.0	0.1	3
+E-MTAB-6814	HGNC:4532	heart	toddler	0.2	tpm			2
+E-MTAB-6814	HGNC:4532	heart	young adult	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	hindbrain	10 week post conception	0.9	tpm			2
+E-MTAB-6814	HGNC:4532	hindbrain	11 week post conception	0.7	tpm	0.6	0.8	4
+E-MTAB-6814	HGNC:4532	hindbrain	12 week post conception	0.9	tpm	0.8	1.0	3
+E-MTAB-6814	HGNC:4532	hindbrain	13 week post conception	0.9	tpm	0.5	1.0	3
+E-MTAB-6814	HGNC:4532	hindbrain	16 week post conception	0.4	tpm	0.4	0.9	3
+E-MTAB-6814	HGNC:4532	hindbrain	4 week post conception	0.5	tpm	0.3	0.6	3
+E-MTAB-6814	HGNC:4532	hindbrain	5 week post conception	0.6	tpm			2
+E-MTAB-6814	HGNC:4532	hindbrain	6 week post conception	0.4	tpm	0.3	0.4	4
+E-MTAB-6814	HGNC:4532	hindbrain	7 week post conception	0.4	tpm	0.3	0.6	3
+E-MTAB-6814	HGNC:4532	hindbrain	8 week post conception	0.3	tpm	0.2	0.5	4
+E-MTAB-6814	HGNC:4532	hindbrain	9 week post conception	0.4	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	10 week post conception	7.0	tpm	6.0	7.0	3
+E-MTAB-6814	HGNC:4532	kidney	11 week post conception	6.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	12 week post conception	5.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	13 week post conception	6.0	tpm	6.0	7.0	3
+E-MTAB-6814	HGNC:4532	kidney	16 week post conception	8.0	tpm	6.0	9.0	3
+E-MTAB-6814	HGNC:4532	kidney	18 week post conception	6.0	tpm	5.0	7.0	3
+E-MTAB-6814	HGNC:4532	kidney	19 week post conception	4.0	tpm	4.0	5.0	3
+E-MTAB-6814	HGNC:4532	kidney	4 week post conception	4.0	tpm			1
+E-MTAB-6814	HGNC:4532	kidney	5 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	6 week post conception	4.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	7 week post conception	6.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	8 week post conception	5.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	9 week post conception	5.0	tpm			2
+E-MTAB-6814	HGNC:4532	kidney	infant	0.7	tpm	0.5	0.7	4
+E-MTAB-6814	HGNC:4532	kidney	neonate	1.0	tpm	1.0	1.0	3
+E-MTAB-6814	HGNC:4532	kidney	school age child	0.5	tpm			1
+E-MTAB-6814	HGNC:4532	kidney	toddler	0.7	tpm			2
+E-MTAB-6814	HGNC:4532	liver	10 week post conception	0.0	tpm	0.0	0.0	4
+E-MTAB-6814	HGNC:4532	liver	11 week post conception	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:4532	liver	12 week post conception	0.2	tpm			1
+E-MTAB-6814	HGNC:4532	liver	13 week post conception	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	liver	16 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:4532	liver	18 week post conception	0.1	tpm	0.1	0.1	3
+E-MTAB-6814	HGNC:4532	liver	19 week post conception	0.1	tpm	0.1	0.1	4
+E-MTAB-6814	HGNC:4532	liver	4 week post conception	0.3	tpm	0.1	0.7	4
+E-MTAB-6814	HGNC:4532	liver	5 week post conception	0.2	tpm			2
+E-MTAB-6814	HGNC:4532	liver	6 week post conception	0.1	tpm			2
+E-MTAB-6814	HGNC:4532	liver	7 week post conception	0.2	tpm	0.1	0.3	4
+E-MTAB-6814	HGNC:4532	liver	8 week post conception	0.1	tpm	0.0	0.1	4
+E-MTAB-6814	HGNC:4532	liver	9 week post conception	0.1	tpm	0.1	0.1	3
+E-MTAB-6814	HGNC:4532	liver	adolescent	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	liver	elderly	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	liver	infant	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	liver	middle adult	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	liver	neonate	0.0	tpm			2
+E-MTAB-6814	HGNC:4532	liver	school age child	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	liver	toddler	0.0	tpm			1
+E-MTAB-6814	HGNC:4532	liver	young adult	0.0	tpm	0.0	0.0	3
+E-MTAB-6814	HGNC:4532	ovary	10 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	11 week post conception	2.0	tpm			1
+E-MTAB-6814	HGNC:4532	ovary	12 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	13 week post conception	3.0	tpm			1
+E-MTAB-6814	HGNC:4532	ovary	16 week post conception	4.0	tpm			1
+E-MTAB-6814	HGNC:4532	ovary	18 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	4 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	5 week post conception	4.0	tpm			1
+E-MTAB-6814	HGNC:4532	ovary	6 week post conception	5.0	tpm			1
+E-MTAB-6814	HGNC:4532	ovary	7 week post conception	5.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	8 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	ovary	9 week post conception	1.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	10 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	11 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	12 week post conception	1.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	13 week post conception	2.0	tpm	2.0	2.0	3
+E-MTAB-6814	HGNC:4532	testis	16 week post conception	9.0	tpm	5.0	11.0	3
+E-MTAB-6814	HGNC:4532	testis	18 week post conception	12.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	19 week post conception	7.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	4 week post conception	1.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	5 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	6 week post conception	3.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	7 week post conception	3.0	tpm	2.0	3.0	3
+E-MTAB-6814	HGNC:4532	testis	8 week post conception	0.8	tpm	0.6	1.0	3
+E-MTAB-6814	HGNC:4532	testis	9 week post conception	2.0	tpm			2
+E-MTAB-6814	HGNC:4532	testis	adolescent	2.0	tpm	1.0	3.0	4
+E-MTAB-6814	HGNC:4532	testis	elderly	3.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	infant	2.0	tpm	1.0	6.0	3
+E-MTAB-6814	HGNC:4532	testis	middle adult	2.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	toddler	6.0	tpm			1
+E-MTAB-6814	HGNC:4532	testis	young adult	3.0	tpm	3.0	4.0	4
 E-MTAB-6814	HGNC:4807	forebrain	10 week post conception	0.0	tpm			1
 E-MTAB-6814	HGNC:4807	forebrain	11 week post conception	0.0	tpm	0.0	0.0	4
 E-MTAB-6814	HGNC:4807	forebrain	12 week post conception	0.0	tpm			1
@@ -19753,6 +20110,125 @@ E-MTAB-6814	HGNC:8569	testis	infant	3.0	tpm	2.0	12.0	3
 E-MTAB-6814	HGNC:8569	testis	middle adult	3.0	tpm			1
 E-MTAB-6814	HGNC:8569	testis	toddler	2.0	tpm			1
 E-MTAB-6814	HGNC:8569	testis	young adult	2.0	tpm	2.0	3.0	4
+E-MTAB-6814	HGNC:8632	forebrain	10 week post conception	65.0	tpm			1
+E-MTAB-6814	HGNC:8632	forebrain	11 week post conception	57.0	tpm	55.0	61.0	4
+E-MTAB-6814	HGNC:8632	forebrain	12 week post conception	189.0	tpm			1
+E-MTAB-6814	HGNC:8632	forebrain	13 week post conception	128.0	tpm	82.0	130.0	3
+E-MTAB-6814	HGNC:8632	forebrain	16 week post conception	123.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	18 week post conception	78.0	tpm			1
+E-MTAB-6814	HGNC:8632	forebrain	19 week post conception	84.0	tpm	76.0	87.0	5
+E-MTAB-6814	HGNC:8632	forebrain	4 week post conception	59.0	tpm	58.0	62.0	3
+E-MTAB-6814	HGNC:8632	forebrain	5 week post conception	57.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	7 week post conception	72.0	tpm	63.0	112.0	3
+E-MTAB-6814	HGNC:8632	forebrain	8 week post conception	54.0	tpm	50.0	66.0	4
+E-MTAB-6814	HGNC:8632	forebrain	9 week post conception	42.0	tpm	34.0	49.0	3
+E-MTAB-6814	HGNC:8632	forebrain	adolescent	11.0	tpm	8.0	12.0	4
+E-MTAB-6814	HGNC:8632	forebrain	elderly	10.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	infant	12.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	middle adult	14.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	neonate	45.0	tpm	30.0	53.0	3
+E-MTAB-6814	HGNC:8632	forebrain	school age child	10.0	tpm			2
+E-MTAB-6814	HGNC:8632	forebrain	toddler	15.0	tpm	10.0	17.0	3
+E-MTAB-6814	HGNC:8632	forebrain	young adult	17.0	tpm	11.0	19.0	5
+E-MTAB-6814	HGNC:8632	heart	10 week post conception	28.0	tpm	23.0	36.0	4
+E-MTAB-6814	HGNC:8632	heart	11 week post conception	39.0	tpm	34.0	44.0	4
+E-MTAB-6814	HGNC:8632	heart	12 week post conception	31.0	tpm			2
+E-MTAB-6814	HGNC:8632	heart	13 week post conception	32.0	tpm	29.0	37.0	4
+E-MTAB-6814	HGNC:8632	heart	16 week post conception	48.0	tpm	39.0	53.0	3
+E-MTAB-6814	HGNC:8632	heart	18 week post conception	42.0	tpm			1
+E-MTAB-6814	HGNC:8632	heart	19 week post conception	26.0	tpm	23.0	31.0	3
+E-MTAB-6814	HGNC:8632	heart	4 week post conception	43.0	tpm			2
+E-MTAB-6814	HGNC:8632	heart	5 week post conception	44.0	tpm			2
+E-MTAB-6814	HGNC:8632	heart	6 week post conception	44.0	tpm			2
+E-MTAB-6814	HGNC:8632	heart	7 week post conception	56.0	tpm	41.0	57.0	3
+E-MTAB-6814	HGNC:8632	heart	8 week post conception	27.0	tpm	24.0	28.0	5
+E-MTAB-6814	HGNC:8632	heart	9 week post conception	25.0	tpm	24.0	26.0	3
+E-MTAB-6814	HGNC:8632	heart	adolescent	3.0	tpm			1
+E-MTAB-6814	HGNC:8632	heart	infant	6.0	tpm	5.0	8.0	4
+E-MTAB-6814	HGNC:8632	heart	middle adult	3.0	tpm			1
+E-MTAB-6814	HGNC:8632	heart	neonate	8.0	tpm	8.0	9.0	3
+E-MTAB-6814	HGNC:8632	heart	toddler	7.0	tpm			2
+E-MTAB-6814	HGNC:8632	heart	young adult	2.0	tpm			1
+E-MTAB-6814	HGNC:8632	hindbrain	10 week post conception	54.0	tpm			2
+E-MTAB-6814	HGNC:8632	hindbrain	11 week post conception	51.0	tpm	40.0	60.0	4
+E-MTAB-6814	HGNC:8632	hindbrain	12 week post conception	47.0	tpm	47.0	48.0	3
+E-MTAB-6814	HGNC:8632	hindbrain	13 week post conception	46.0	tpm	38.0	59.0	3
+E-MTAB-6814	HGNC:8632	hindbrain	16 week post conception	28.0	tpm	28.0	44.0	3
+E-MTAB-6814	HGNC:8632	hindbrain	4 week post conception	63.0	tpm	62.0	65.0	3
+E-MTAB-6814	HGNC:8632	hindbrain	5 week post conception	100.0	tpm			2
+E-MTAB-6814	HGNC:8632	hindbrain	6 week post conception	105.0	tpm	98.0	111.0	4
+E-MTAB-6814	HGNC:8632	hindbrain	7 week post conception	123.0	tpm	93.0	143.0	3
+E-MTAB-6814	HGNC:8632	hindbrain	8 week post conception	71.0	tpm	66.0	82.0	4
+E-MTAB-6814	HGNC:8632	hindbrain	9 week post conception	91.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	10 week post conception	67.0	tpm	62.0	75.0	3
+E-MTAB-6814	HGNC:8632	kidney	11 week post conception	56.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	12 week post conception	54.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	13 week post conception	64.0	tpm	60.0	72.0	3
+E-MTAB-6814	HGNC:8632	kidney	16 week post conception	90.0	tpm	75.0	91.0	3
+E-MTAB-6814	HGNC:8632	kidney	18 week post conception	81.0	tpm	69.0	90.0	3
+E-MTAB-6814	HGNC:8632	kidney	19 week post conception	55.0	tpm	45.0	59.0	3
+E-MTAB-6814	HGNC:8632	kidney	4 week post conception	80.0	tpm			1
+E-MTAB-6814	HGNC:8632	kidney	5 week post conception	106.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	6 week post conception	113.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	7 week post conception	58.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	8 week post conception	66.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	9 week post conception	73.0	tpm			2
+E-MTAB-6814	HGNC:8632	kidney	infant	11.0	tpm	9.0	12.0	4
+E-MTAB-6814	HGNC:8632	kidney	neonate	23.0	tpm	19.0	25.0	3
+E-MTAB-6814	HGNC:8632	kidney	school age child	4.0	tpm			1
+E-MTAB-6814	HGNC:8632	kidney	toddler	10.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	10 week post conception	3.0	tpm	3.0	4.0	4
+E-MTAB-6814	HGNC:8632	liver	11 week post conception	4.0	tpm	4.0	4.0	3
+E-MTAB-6814	HGNC:8632	liver	12 week post conception	7.0	tpm			1
+E-MTAB-6814	HGNC:8632	liver	13 week post conception	5.0	tpm			1
+E-MTAB-6814	HGNC:8632	liver	16 week post conception	7.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	18 week post conception	6.0	tpm	5.0	6.0	3
+E-MTAB-6814	HGNC:8632	liver	19 week post conception	5.0	tpm	5.0	5.0	4
+E-MTAB-6814	HGNC:8632	liver	4 week post conception	24.0	tpm	20.0	31.0	4
+E-MTAB-6814	HGNC:8632	liver	5 week post conception	6.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	6 week post conception	5.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	7 week post conception	8.0	tpm	7.0	9.0	4
+E-MTAB-6814	HGNC:8632	liver	8 week post conception	3.0	tpm	3.0	4.0	4
+E-MTAB-6814	HGNC:8632	liver	9 week post conception	3.0	tpm	3.0	3.0	3
+E-MTAB-6814	HGNC:8632	liver	adolescent	0.5	tpm			1
+E-MTAB-6814	HGNC:8632	liver	elderly	1.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	infant	1.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	middle adult	1.0	tpm			1
+E-MTAB-6814	HGNC:8632	liver	neonate	1.0	tpm			2
+E-MTAB-6814	HGNC:8632	liver	school age child	1.0	tpm			1
+E-MTAB-6814	HGNC:8632	liver	toddler	2.0	tpm			1
+E-MTAB-6814	HGNC:8632	liver	young adult	1.0	tpm	1.0	1.0	3
+E-MTAB-6814	HGNC:8632	ovary	10 week post conception	42.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	11 week post conception	78.0	tpm			1
+E-MTAB-6814	HGNC:8632	ovary	12 week post conception	50.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	13 week post conception	51.0	tpm			1
+E-MTAB-6814	HGNC:8632	ovary	16 week post conception	66.0	tpm			1
+E-MTAB-6814	HGNC:8632	ovary	18 week post conception	36.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	4 week post conception	105.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	5 week post conception	110.0	tpm			1
+E-MTAB-6814	HGNC:8632	ovary	6 week post conception	63.0	tpm			1
+E-MTAB-6814	HGNC:8632	ovary	7 week post conception	78.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	8 week post conception	47.0	tpm			2
+E-MTAB-6814	HGNC:8632	ovary	9 week post conception	40.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	10 week post conception	24.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	11 week post conception	26.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	12 week post conception	29.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	13 week post conception	36.0	tpm	35.0	39.0	3
+E-MTAB-6814	HGNC:8632	testis	16 week post conception	73.0	tpm	51.0	81.0	3
+E-MTAB-6814	HGNC:8632	testis	18 week post conception	62.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	19 week post conception	44.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	4 week post conception	113.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	5 week post conception	82.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	6 week post conception	72.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	7 week post conception	81.0	tpm	59.0	86.0	3
+E-MTAB-6814	HGNC:8632	testis	8 week post conception	24.0	tpm	22.0	25.0	3
+E-MTAB-6814	HGNC:8632	testis	9 week post conception	40.0	tpm			2
+E-MTAB-6814	HGNC:8632	testis	adolescent	4.0	tpm	3.0	6.0	4
+E-MTAB-6814	HGNC:8632	testis	elderly	3.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	infant	24.0	tpm	17.0	35.0	3
+E-MTAB-6814	HGNC:8632	testis	middle adult	3.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	toddler	50.0	tpm			1
+E-MTAB-6814	HGNC:8632	testis	young adult	3.0	tpm	3.0	3.0	4
 E-MTAB-6814	HGNC:8747	forebrain	10 week post conception	15.0	tpm			1
 E-MTAB-6814	HGNC:8747	forebrain	11 week post conception	13.0	tpm	11.0	13.0	4
 E-MTAB-6814	HGNC:8747	forebrain	12 week post conception	29.0	tpm			1
