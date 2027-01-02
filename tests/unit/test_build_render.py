@@ -64,6 +64,27 @@ def test_every_page_carries_the_research_use_notice_before_its_own_content() -> 
     assert page.index(RESEARCH_USE_NOTICE) < page.index("<h1>GATA4</h1>")
 
 
+def test_the_stylesheet_leaves_the_research_use_notice_visible() -> None:
+    """The sentence was in every page's markup and on no reader's screen.
+
+    The 2026-11-01 redesign (a89e958) replaced this box's rule with `display: none`, and the two
+    tests above kept passing, because both read the markup. A stylesheet can hide an element in
+    other ways; this names the ones a one-line edit would use, on any rule that reaches the box or
+    its paragraph, in any media query.
+    """
+    css = re.sub(r"/\*.*?\*/", "", STYLESHEET, flags=re.S)
+    rules = [
+        body
+        for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+        if re.search(r"\.notice(?![\w-])", selectors)
+    ]
+
+    assert any("var(--notice-border)" in body for body in rules)
+    for body in rules:
+        hides = r"display:\s*none|visibility:\s*(hidden|collapse)|opacity:\s*0(?![.\d])"
+        assert not re.search(hides, body), body
+
+
 def test_a_document_is_self_contained_and_carries_no_external_reference() -> None:
     """No `<link>`, `<script src>` or `@import`: the page renders with no
     network request beyond the one that fetched it, so an offline reader and a

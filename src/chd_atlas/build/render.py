@@ -142,7 +142,9 @@ STYLESHEET: Final = """
     font-size: 1.35rem; letter-spacing: -0.01em;
   }
   .notice {
-    display: none;
+    max-width: 76rem; margin: 0 auto 1.5rem;
+    border: 1px solid var(--notice-border); background: var(--notice-bg);
+    border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.9rem;
   }
   .notice p { margin: 0; }
   .layout .scope-rule { display: none; }

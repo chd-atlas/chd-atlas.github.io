@@ -75,7 +75,7 @@ _INDEX_HEADERS: Final = (
 
 
 def _notice(text: str) -> str:
-    """What a candidate is not, first on the page. `.notice` is hidden by the stylesheet."""
+    """What a candidate is not, first in the page's own content, below the research-use box."""
     return f'<p class="notice-inline" role="note"><strong>{html.escape(text)}</strong></p>'
 
 
