@@ -388,7 +388,7 @@ class _Around(HTMLParser):
 
 
 def test_the_notice_is_displayed_and_not_only_written(after: Site) -> None:
-    """The stylesheet hides `.notice`: the first version of these pages used it, and the
+    """The stylesheet once hid `.notice`: the first version of these pages used it, and the
     one sentence that says what a candidate is was in the file and on nobody's screen."""
     pages = [(after.page(gene), "Candidate gene. No expert panel") for gene in CANDIDATES]
     pages.append((after.html("candidates/index.html"), "No expert panel has established these"))
@@ -396,7 +396,7 @@ def test_the_notice_is_displayed_and_not_only_written(after: Site) -> None:
         around = _Around(notice)
         around.feed(page)
         hidden = set(re.findall(r"\.([\w-]+)\s*\{[^}]*display:\s*none", page))
-        assert "notice" in hidden
+        assert "scope-rule" in hidden  # a class that is hidden on purpose: the search works
         assert around.found and not around.found & hidden
 
 
